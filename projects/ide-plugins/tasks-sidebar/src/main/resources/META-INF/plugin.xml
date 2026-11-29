@@ -32,5 +32,6 @@
     <toolWindow id="Tasks Sidebar" anchor="right" secondary="true"
         icon="/icons/tasksSidebar.svg"
         factoryClass="dev.dd.taskssidebar.ui.TasksSidebarToolWindowFactory"/>
+    <notificationGroup id="Tasks Sidebar [dd]" displayType="BALLOON" isLogByDefault="true"/>
   </extensions>
 </idea-plugin>

@@ -21,59 +21,59 @@ import java.time.ZoneId
  * Заглушки живут только в тестах.
  */
 class TasksSidebarSession(
-    val settings: SettingsHolder,
-    val registry: ProviderRegistry,
-    val clock: Clock,
-    val zone: ZoneId,
-    val secrets: SecretStore = InMemorySecretStore(),
-    val onManageProfiles: () -> Unit = {},
+  val settings: SettingsHolder,
+  val registry: ProviderRegistry,
+  val clock: Clock,
+  val zone: ZoneId,
+  val secrets: SecretStore = InMemorySecretStore(),
+  val onManageProfiles: () -> Unit = {},
 ) {
-    fun provider(): TaskProvider = registry.current()
+  fun provider(): TaskProvider = registry.current()
 
-    companion object {
-        val MINSK: ZoneId = ZoneId.of("Europe/Minsk")
+  companion object {
+    val MINSK: ZoneId = ZoneId.of("Europe/Minsk")
 
-        fun empty(
-            clock: Clock,
-            zone: ZoneId = MINSK,
-        ): TasksSidebarSession {
-            val settings = InMemorySettingsHolder()
-            return TasksSidebarSession(
-                settings = settings,
-                registry =
-                    ProviderRegistry(
-                        settings = settings,
-                        providers = UnconnectedTaskProvider.all(),
-                    ),
-                clock = clock,
-                zone = zone,
-            )
-        }
-
-        fun fromIde(): TasksSidebarSession {
-            val settings = TasksSidebarSettingsStore.getInstance()
-            val clock = Clock.system(MINSK)
-            val secrets = PasswordSafeSecretStore()
-            return TasksSidebarSession(
-                settings = settings,
-                registry =
-                    ProviderRegistry(
-                        settings = settings,
-                        providers =
-                            mapOf(
-                                TrackerKind.JIRA to JiraTaskProvider(settings, clock, MINSK, secrets),
-                                TrackerKind.CLICKUP to ClickUpTaskProvider(settings, clock, MINSK, secrets),
-                            ),
-                    ),
-                clock = clock,
-                zone = MINSK,
-                secrets = secrets,
-                onManageProfiles = {
-                    com.intellij.openapi.options.ShowSettingsUtil
-                        .getInstance()
-                        .showSettingsDialog(null, TasksSidebarConfigurable::class.java)
-                },
-            )
-        }
+    fun empty(
+      clock: Clock,
+      zone: ZoneId = MINSK,
+    ): TasksSidebarSession {
+      val settings = InMemorySettingsHolder()
+      return TasksSidebarSession(
+        settings = settings,
+        registry =
+          ProviderRegistry(
+            settings = settings,
+            providers = UnconnectedTaskProvider.all(),
+          ),
+        clock = clock,
+        zone = zone,
+      )
     }
+
+    fun fromIde(): TasksSidebarSession {
+      val settings = TasksSidebarSettingsStore.getInstance()
+      val clock = Clock.system(MINSK)
+      val secrets = PasswordSafeSecretStore()
+      return TasksSidebarSession(
+        settings = settings,
+        registry =
+          ProviderRegistry(
+            settings = settings,
+            providers =
+              mapOf(
+                TrackerKind.JIRA to JiraTaskProvider(settings, clock, MINSK, secrets),
+                TrackerKind.CLICKUP to ClickUpTaskProvider(settings, clock, MINSK, secrets),
+              ),
+          ),
+        clock = clock,
+        zone = MINSK,
+        secrets = secrets,
+        onManageProfiles = {
+          com.intellij.openapi.options.ShowSettingsUtil
+            .getInstance()
+            .showSettingsDialog(null, TasksSidebarConfigurable::class.java)
+        },
+      )
+    }
+  }
 }

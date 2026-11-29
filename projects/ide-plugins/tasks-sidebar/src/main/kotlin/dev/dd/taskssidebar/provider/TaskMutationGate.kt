@@ -5,39 +5,39 @@ package dev.dd.taskssidebar.provider
  * Повторные запросы на ту же задачу схлопываются до последнего.
  */
 class TaskMutationGate {
-    private val lock = Any()
-    private val running = mutableSetOf<String>()
-    private val pending = mutableMapOf<String, () -> Unit>()
+  private val lock = Any()
+  private val running = mutableSetOf<String>()
+  private val pending = mutableMapOf<String, () -> Unit>()
 
-    fun submit(
-        taskId: String,
-        action: (done: () -> Unit) -> Unit,
-    ) {
-        val runNow =
-            synchronized(lock) {
-                if (taskId in running) {
-                    pending[taskId] = { submit(taskId, action) }
-                    false
-                } else {
-                    running += taskId
-                    true
-                }
-            }
-        if (runNow) {
-            action { onDone(taskId) }
+  fun submit(
+    taskId: String,
+    action: (done: () -> Unit) -> Unit,
+  ) {
+    val runNow =
+      synchronized(lock) {
+        if (taskId in running) {
+          pending[taskId] = { submit(taskId, action) }
+          false
+        } else {
+          running += taskId
+          true
         }
+      }
+    if (runNow) {
+      action { onDone(taskId) }
     }
+  }
 
-    fun isRunning(taskId: String): Boolean = synchronized(lock) { taskId in running }
+  fun isRunning(taskId: String): Boolean = synchronized(lock) { taskId in running }
 
-    fun pendingCount(): Int = synchronized(lock) { pending.size }
+  fun pendingCount(): Int = synchronized(lock) { pending.size }
 
-    private fun onDone(taskId: String) {
-        val next =
-            synchronized(lock) {
-                running.remove(taskId)
-                pending.remove(taskId)
-            }
-        next?.invoke()
-    }
+  private fun onDone(taskId: String) {
+    val next =
+      synchronized(lock) {
+        running.remove(taskId)
+        pending.remove(taskId)
+      }
+    next?.invoke()
+  }
 }

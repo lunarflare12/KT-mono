@@ -9,12 +9,12 @@ import dev.dd.taskssidebar.model.TaskList
  * токена ClickUp. Сам токен в профиле и в XML не хранится: он идёт в PasswordSafe.
  */
 data class TaskProfile(
-    val id: String,
-    val name: String,
-    val tracker: TrackerKind,
-    val workspace: String,
-    val lists: List<TaskList> = emptyList(),
-    val tokenPath: String = "",
-    val siteUrl: String = "",
-    val email: String = "",
+  val id: String,
+  val name: String,
+  val tracker: TrackerKind,
+  val workspace: String,
+  val lists: List<TaskList> = emptyList(),
+  val tokenPath: String = "",
+  val siteUrl: String = "",
+  val email: String = "",
 )

@@ -5,6 +5,6 @@ package dev.dd.taskssidebar.model
  * Состав хранится в настройках профиля, не в коде UI.
  */
 data class TaskList(
-    val id: String,
-    val name: String,
+  val id: String,
+  val name: String,
 )

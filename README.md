@@ -12,8 +12,9 @@
 | Terragrunt Support | `dev.dd.terragrunt` | 1.0.0 | `:projects:plugins:terragrunt` | Собственный HCL-парсер, автодополнение и переход к объявлению для Terragrunt/Terraform, конфигурации запуска |
 | Caret Trail | `dev.dd.caret-trail` | 2.3.0 | `:projects:ide-plugins:caret-trail` | Анимированная каретка в стиле Neovide: след с пружинной анимацией, опциональные эффекты |
 | Transparent Status Bar | `dev.dd.transparent-statusbar` | 1.8.2 | `:projects:ide-plugins:transparent-statusbar` | Прозрачный статус-бар поверх нижнего края контента, тёмная «пилюля» под виджетами |
+| Tasks Sidebar | `dev.dd.tasks-sidebar` | 1.0.0 | `:projects:ide-plugins:tasks-sidebar` | Единый сайдбар задач Jira или ClickUp: список, «только мои», канбан, заглушки API |
 
-Все три плагина зависят только от `com.intellij.modules.platform` и проверяются верификатором
+Плагины этого репозитория зависят только от `com.intellij.modules.platform` и проверяются верификатором
 на CLion и WebStorm 2026.3.
 
 ## Модули
@@ -28,6 +29,7 @@
 | `:projects:plugins:sample-plugin` | `dev.dd.sample` | Пример плагина, который использует `common` и `platform-utils` |
 | `:projects:ide-plugins:caret-trail` | `dev.dd.carettrail` | Плагин Caret Trail. Тесты Kotest и тестовая среда IntelliJ |
 | `:projects:ide-plugins:transparent-statusbar` | `dev.dd.statusbar` | Плагин Transparent Status Bar. Тесты Kotest и тестовая среда IntelliJ |
+| `:projects:ide-plugins:tasks-sidebar` | `dev.dd.taskssidebar` | Плагин Tasks Sidebar. Тесты Kotest слоя задач и заглушек; спецификация в `SPEC.md` |
 
 Каталог называется `ide-plugins` без пробела: путь `IDE plugins` Gradle разобрать не сможет.
 Библиотеки `hcl` и `terragrunt-model` входят в jar плагина Terragrunt (`pluginComposedModule`),
@@ -81,6 +83,7 @@ export JAVA_HOME="/Applications/CLion.app/Contents/jbr/Contents/Home"
 - `projects/plugins/terragrunt/build/distributions/terragrunt-jetbrains-plugin-1.0.0.zip`
 - `projects/ide-plugins/caret-trail/build/distributions/caret-trail-2.3.0.zip`
 - `projects/ide-plugins/transparent-statusbar/build/distributions/transparent-statusbar-1.8.2.zip`
+- `projects/ide-plugins/tasks-sidebar/build/distributions/tasks-sidebar-1.0.0.zip`
 
 Установка вручную: Settings → Plugins → ⚙ → Install Plugin from Disk… → выбрать zip → перезапустить IDE.
 

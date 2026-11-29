@@ -14,24 +14,24 @@ import java.time.ZoneId
  * Заглушки отсюда в tool window IDE не попадают.
  */
 object TestSessions {
-    fun preview(
-        clock: Clock,
-        zone: ZoneId = TasksSidebarSession.MINSK,
-    ): TasksSidebarSession {
-        val settings = InMemorySettingsHolder(DefaultProfiles.settings())
-        return TasksSidebarSession(
-            settings = settings,
-            registry =
-                ProviderRegistry(
-                    settings = settings,
-                    providers =
-                        mapOf(
-                            TrackerKind.JIRA to JiraStubProvider(clock, zone),
-                            TrackerKind.CLICKUP to ClickUpStubProvider(clock, zone),
-                        ),
-                ),
-            clock = clock,
-            zone = zone,
-        )
-    }
+  fun preview(
+    clock: Clock,
+    zone: ZoneId = TasksSidebarSession.MINSK,
+  ): TasksSidebarSession {
+    val settings = InMemorySettingsHolder(DefaultProfiles.settings())
+    return TasksSidebarSession(
+      settings = settings,
+      registry =
+        ProviderRegistry(
+          settings = settings,
+          providers =
+            mapOf(
+              TrackerKind.JIRA to JiraStubProvider(clock, zone),
+              TrackerKind.CLICKUP to ClickUpStubProvider(clock, zone),
+            ),
+        ),
+      clock = clock,
+      zone = zone,
+    )
+  }
 }

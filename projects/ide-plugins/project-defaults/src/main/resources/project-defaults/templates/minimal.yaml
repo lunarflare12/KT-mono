@@ -1,7 +1,7 @@
-# Default Project Template shipped with DD Project Defaults 1.2.0.
+# Default Project Template shipped with Project Defaults 1.2.0.
 # Positions and action ids live only in this file (and user copies under
-# ~/.config/dd-project-defaults/templates/). The plugin code does not hardcode them.
-name: dd-minimal
+# ~/.config/project-defaults/templates/). The plugin code does not hardcode them.
+name: minimal
 
 tool_windows:
   - id: Structure
@@ -11,6 +11,11 @@ tool_windows:
   - id: Notifications
     anchor: right
     show_stripe_button: false
+  # Нижняя группа правой полосы (public API setSplitMode / split: true).
+  - id: Tasks Sidebar
+    anchor: right
+    show_stripe_button: true
+    split: true
 
 more_tool_windows:
   side: right

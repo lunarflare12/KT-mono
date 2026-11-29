@@ -1,14 +1,14 @@
 <idea-plugin>
   <id>local.dd.project.defaults</id>
-  <name>DD Project Defaults [dd]</name>
-  <version>0.0.1-beta</version>
+  <name>Project Defaults</name>
+  <version>0.0.3-beta</version>
   <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
   <description><![CDATA[
     <p><b>Beta:</b> this is a beta build.</p>
     <p>Applies a swappable <b>Project Template</b> when a project is opened: tool window layout,
     the More Tool Windows (⋮) button side, stripe-button visibility, and toolbar actions.</p>
     <ul>
-      <li>templates live in <code>~/.config/dd-project-defaults/templates/*.yaml</code> — no layout
+      <li>templates live in <code>~/.config/project-defaults/templates/*.yaml</code> — no layout
           positions are hardcoded in the plugin;</li>
       <li>one template is marked as default and is applied on every project open, except paths
           listed in the exclusion list (also in the config, not in code);</li>
@@ -18,9 +18,22 @@
     </ul>
   ]]></description>
   <change-notes><![CDATA[
+    <p>0.0.3-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+      <li>Plugin name is now plain <code>Project Defaults</code>, without a suffix.</li>
+    </ul>
+    <p>0.0.2-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+      <li>Restored the original plugin id <code>local.dd.project.defaults</code>.</li>
+    </ul>
     <p>0.0.1-beta</p>
     <ul>
       <li>This is a beta build.</li>
+      <li>Uses only public IntelliJ Platform API (no internal API, no reflection).</li>
+      <li>Renamed to Project Defaults (plugin id <code>local.project.defaults</code>).
+          The bundled template is now <code>minimal</code>.</li>
     </ul>
     <p>1.2.2</p>
     <ul>
@@ -36,29 +49,30 @@
     <ul>
       <li>Renamed the concept from a single hardcoded default to swappable Project Templates.</li>
       <li>Layout, ⋮ button, stripe buttons and toolbar removals come from YAML only.</li>
-      <li>Ships a default <code>dd-minimal</code> template: Structure on the right, ⋮ on the right,
+      <li>Ships a default <code>minimal</code> template: Structure on the right, ⋮ on the right,
           Notifications stripe button hidden, Atom Material Icons toolbar groups removed.</li>
     </ul>
   ]]></change-notes>
   <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lang</depends>
   <extensions defaultExtensionNs="com.intellij">
-    <postStartupActivity implementation="dev.dd.projectdefaults.ProjectDefaultsStartup"/>
-    <applicationConfigurable parentId="tools" id="dd.project.templates"
-        displayName="Project Templates" instance="dev.dd.projectdefaults.ProjectDefaultsConfigurable"/>
+    <postStartupActivity implementation="dev.projectdefaults.ProjectDefaultsStartup"/>
+    <applicationConfigurable parentId="tools" id="project.templates"
+        displayName="Project Templates" instance="dev.projectdefaults.ProjectDefaultsConfigurable"/>
   </extensions>
   <actions>
-    <group id="dd.projectdefaults.Actions" text="Project Templates" popup="true">
+    <group id="projectdefaults.Actions" text="Project Templates" popup="true">
       <add-to-group group-id="ToolsMenu" anchor="last"/>
-      <action id="dd.projectdefaults.ApplyToCurrent"
-          class="dev.dd.projectdefaults.ApplyTemplateToCurrentAction"
+      <action id="projectdefaults.ApplyToCurrent"
+          class="dev.projectdefaults.ApplyTemplateToCurrentAction"
           text="Apply Project Template to Current Project"
           description="Apply the default Project Template to this project"/>
-      <action id="dd.projectdefaults.ApplyToAllOpen"
-          class="dev.dd.projectdefaults.ApplyTemplateToAllOpenAction"
+      <action id="projectdefaults.ApplyToAllOpen"
+          class="dev.projectdefaults.ApplyTemplateToAllOpenAction"
           text="Apply Project Template to All Open Projects"
           description="Apply the default Project Template to every open project"/>
-      <action id="dd.projectdefaults.Capture"
-          class="dev.dd.projectdefaults.CaptureTemplateAction"
+      <action id="projectdefaults.Capture"
+          class="dev.projectdefaults.CaptureTemplateAction"
           text="Capture Project Template from Current Project"
           description="Save the current project's layout as a new template"/>
     </group>

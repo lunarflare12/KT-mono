@@ -5,18 +5,18 @@ package dev.dd.taskssidebar.config
  * При загрузке настроек такие профили один раз отбрасываются.
  */
 object DemoProfileIds {
-    const val WORK_CLICKUP = "work-clickup"
-    const val PERSONAL_CLICKUP = "personal-clickup"
-    const val JIRA_DEVOPS = "jira-devops"
-    const val JIRA_INFRA = "jira-infra"
+  const val WORK_CLICKUP = "work-clickup"
+  const val PERSONAL_CLICKUP = "personal-clickup"
+  const val JIRA_DEVOPS = "jira-devops"
+  const val JIRA_INFRA = "jira-infra"
 
-    val ALL: Set<String> =
-        setOf(
-            WORK_CLICKUP,
-            PERSONAL_CLICKUP,
-            JIRA_DEVOPS,
-            JIRA_INFRA,
-        )
+  val ALL: Set<String> =
+    setOf(
+      WORK_CLICKUP,
+      PERSONAL_CLICKUP,
+      JIRA_DEVOPS,
+      JIRA_INFRA,
+    )
 
-    fun isDemo(id: String): Boolean = id in ALL
+  fun isDemo(id: String): Boolean = id in ALL
 }
