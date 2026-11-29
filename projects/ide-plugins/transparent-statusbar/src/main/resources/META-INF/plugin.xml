@@ -1,0 +1,31 @@
+<idea-plugin>
+  <id>dev.dd.transparent-statusbar</id>
+  <name>Transparent Status Bar</name>
+  <version>1.8.2</version>
+  <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
+  <description><![CDATA[
+    <p>Makes the IDE status bar transparent and lets it float over the bottom edge of the editor, so the
+    content uses the full height of the window instead of stopping above an opaque bar.</p>
+    <ul>
+      <li>the editor and tool windows continue underneath the status bar; nothing is pushed up;</li>
+      <li>visible status bar widgets (for example the memory indicator, the read-only lock and MCP status)
+          get a compact dark rounded background, aligned to the right edge;</li>
+      <li>flicker-free: the area under the bar is composited synchronously, without a repaint timer;</li>
+      <li>applied automatically to every open project; no configuration required.</li>
+    </ul>
+  ]]></description>
+  <change-notes><![CDATA[
+    <p>1.8.2</p>
+    <ul>
+      <li>Fixed flicker under the status bar by compositing it synchronously; the periodic repaint timer is gone.</li>
+      <li>Code rewritten in idiomatic Kotlin; behaviour is unchanged.</li>
+    </ul>
+  ]]></change-notes>
+  <depends>com.intellij.modules.platform</depends>
+  <applicationListeners>
+    <listener class="dev.dd.statusbar.TransparentStatusBar" topic="com.intellij.openapi.project.ProjectManagerListener"/>
+  </applicationListeners>
+  <extensions defaultExtensionNs="com.intellij">
+    <postStartupActivity implementation="dev.dd.statusbar.TransparentStatusBarStartup"/>
+  </extensions>
+</idea-plugin>

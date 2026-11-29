@@ -1,0 +1,25 @@
+<idea-plugin>
+    <id>dev.dd.sample</id>
+    <name>Monorepo Sample</name>
+    <vendor>Dmitriy Dovguchev</vendor>
+    <description><![CDATA[
+    Sample IntelliJ Platform plugin from the intellij-plugins-mono repository.
+    It demonstrates a shared Kotlin library and a platform-utils module:
+    the Tools menu action shows a notification built from those modules.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="dev.dd.sample.notifications" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="dev.dd.sample.ShowSampleInfoAction"
+                class="dev.dd.sample.ShowSampleInfoAction"
+                text="Show Sample Info"
+                description="Shows a notification built from the shared monorepo libraries">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
