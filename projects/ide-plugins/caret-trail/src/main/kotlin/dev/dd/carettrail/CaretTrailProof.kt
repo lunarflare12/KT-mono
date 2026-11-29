@@ -49,7 +49,7 @@ object CaretTrailProof {
         }
         val action = ActionManager.getInstance().getAction("dd.caret.CursorTrailSettings")
         LOG.info(
-            "CaretTrail: v2.3.0 menu action " +
+            "CaretTrail: v0.0.1-beta menu action " +
                 if (action == null) {
                     "MISSING"
                 } else {

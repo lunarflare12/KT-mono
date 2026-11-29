@@ -1,0 +1,48 @@
+# Default Project Template shipped with DD Project Defaults 1.2.0.
+# Positions and action ids live only in this file (and user copies under
+# ~/.config/dd-project-defaults/templates/). The plugin code does not hardcode them.
+name: dd-minimal
+
+tool_windows:
+  - id: Structure
+    anchor: right
+    show_stripe_button: true
+    split: false
+  - id: Notifications
+    anchor: right
+    show_stripe_button: false
+
+more_tool_windows:
+  side: right
+
+toolbar:
+  remove:
+    - action_id: AtomFileIcons.OldToolbar
+      group_id: MainToolbarRight
+      group_path:
+        - Main Toolbar
+        - Right
+    - action_id: AtomFileIcons.Actions
+      group_id: MainToolbarRight
+      group_path:
+        - Main Toolbar
+        - Right
+
+editorconfig:
+  create_if_missing: true
+  content: |
+    root = true
+
+    [*]
+    charset = utf-8
+    end_of_line = lf
+    indent_style = space
+    indent_size = 2
+    tab_width = 2
+    insert_final_newline = true
+    trim_trailing_whitespace = true
+
+    [*.md]
+    trim_trailing_whitespace = false
+
+format_on_save: true

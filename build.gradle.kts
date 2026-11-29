@@ -68,6 +68,8 @@ val pluginBuildTasks =
         ":projects:plugins:terragrunt:buildPlugin",
         ":projects:ide-plugins:caret-trail:buildPlugin",
         ":projects:ide-plugins:transparent-statusbar:buildPlugin",
+        ":projects:ide-plugins:project-defaults:buildPlugin",
+        ":projects:ide-plugins:tasks-sidebar:buildPlugin",
     )
 val pluginVerifyTasks =
     listOf(
@@ -75,6 +77,8 @@ val pluginVerifyTasks =
         ":projects:plugins:terragrunt:verifyPlugin",
         ":projects:ide-plugins:caret-trail:verifyPlugin",
         ":projects:ide-plugins:transparent-statusbar:verifyPlugin",
+        ":projects:ide-plugins:project-defaults:verifyPlugin",
+        ":projects:ide-plugins:tasks-sidebar:verifyPlugin",
     )
 
 tasks.register("buildAllPlugins") {

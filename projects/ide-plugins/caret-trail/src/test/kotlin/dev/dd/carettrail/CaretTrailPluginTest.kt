@@ -8,14 +8,14 @@ import com.intellij.testFramework.fixtures.BasePlatformTestCase
 
 /**
  * Проверяет регистрацию плагина, действия и страницы настроек в IDE.
- * Идентификатор плагина — публичный id JetBrains Marketplace, версия 2.3.0.
+ * Идентификатор плагина — публичный id JetBrains Marketplace, версия 0.0.1-beta.
  */
 class CaretTrailPluginTest : BasePlatformTestCase() {
     fun testPluginIsLoaded() {
         val plugin = PluginManagerCore.getPlugin(PluginId.getId("dev.dd.caret-trail"))
-        assertNotNull("плагин Caret Trail должен быть загружен в тестовой IDE", plugin)
-        assertEquals("2.3.0", plugin!!.version)
-        assertEquals("Caret Trail", plugin.name)
+        assertNotNull("плагин Caret Trail [dd] должен быть загружен в тестовой IDE", plugin)
+        assertEquals("0.0.1-beta", plugin!!.version)
+        assertEquals("Caret Trail [dd]", plugin.name)
         assertEquals("Dmitriy Dovguchev", plugin.vendor)
         assertEquals("ddovguchev@gmail.com", plugin.vendorEmail)
         assertEquals("https://github.com/lunarflare12", plugin.vendorUrl)

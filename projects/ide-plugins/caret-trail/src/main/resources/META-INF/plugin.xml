@@ -1,9 +1,10 @@
 <idea-plugin>
   <id>dev.dd.caret-trail</id>
-  <name>Caret Trail</name>
-  <version>2.3.0</version>
+  <name>Caret Trail [dd]</name>
+  <version>0.0.1-beta</version>
   <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
   <description><![CDATA[
+    <p><b>Beta:</b> this is a beta build.</p>
     <p>Animated editor caret in the spirit of Neovide: when the caret jumps, it stretches between the old and
     the new position and follows with a spring motion &mdash; the leading corners move fast, the trailing
     corners lag behind, so the eye can track where the caret went.</p>
@@ -15,8 +16,17 @@
       <li>settings are stored in <code>~/.config/dd-caret-trail/config.yaml</code>;</li>
       <li>only the area around the trail is repainted; scrolling and the status bar are not affected.</li>
     </ul>
+    <p><b>Screenshots</b></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/ide-plugins/caret-trail/docs/screenshots/trail.gif" alt="Caret trail animation"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/ide-plugins/caret-trail/docs/screenshots/01-trail-diagonal-jump.png" alt="Trail on a diagonal jump"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/ide-plugins/caret-trail/docs/screenshots/02-trail-long-vertical-jump.png" alt="Trail on a long vertical jump"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/ide-plugins/caret-trail/docs/screenshots/03-cursor-trail-settings.png" alt="Cursor Trail settings"/></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p>0.0.1-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+    </ul>
     <p>2.3.0</p>
     <ul>
       <li>Only the area covered by the trail is repainted, which lowers CPU usage while typing.</li>

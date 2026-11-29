@@ -1,0 +1,4 @@
+# Global plugin settings. Exclusion paths are not applied if this list is empty.
+# Match is by exact path or prefix of the project base path.
+default_template: dd-minimal
+exclusions: []

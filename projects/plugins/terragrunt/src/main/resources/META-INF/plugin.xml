@@ -1,8 +1,9 @@
 <idea-plugin>
     <id>dev.dd.terragrunt</id>
-    <name>Terragrunt Support</name>
+    <name>Terragrunt Support [dd]</name>
     <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
     <description><![CDATA[
+    <p><b>Beta:</b> this is a beta build.</p>
     Terragrunt support for any JetBrains IDE (CLion, WebStorm and others):
     <ul>
       <li>HCL parser and highlighting for <code>*.hcl</code>, <code>*.tf</code> and <code>*.tfvars</code>;</li>
@@ -14,9 +15,24 @@
       <li>"Terragrunt" run configurations with a variable set (TF_VAR_* or -var), var files and environment;</li>
       <li>inspection for unresolved references.</li>
     </ul>
+    <p><b>Screenshots</b></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/01-syntax-highlighting.png" alt="Syntax highlighting"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/02-inputs-completion.png" alt="Inputs completion"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/02b-inputs-completion-closeup.png" alt="Inputs completion (close-up)"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/03-run-gutter-menu.png" alt="Run gutter menu"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/03b-run-gutter-menu-closeup.png" alt="Run gutter menu (close-up)"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/04-file-path-navigation.png" alt="File path navigation"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/04b-file-path-navigation-closeup.png" alt="File path navigation (close-up)"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/05-unresolved-reference-inspection.png" alt="Unresolved reference inspection"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/05b-unresolved-reference-inspection-closeup.png" alt="Unresolved reference inspection (close-up)"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/06-inspection-settings.png" alt="Inspection settings"/></p>
     ]]></description>
 
     <change-notes><![CDATA[
+    <p>0.0.1-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+    </ul>
     <p>1.0.0 &mdash; first public release:</p>
     <ul>
       <li>HCL lexer, parser and syntax highlighting;</li>

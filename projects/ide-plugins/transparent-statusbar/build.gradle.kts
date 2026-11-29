@@ -6,9 +6,9 @@ plugins {
     alias(libs.plugins.test.logger)
 }
 
-version = "1.8.2"
+version = "0.0.1-beta"
 afterEvaluate {
-    version = "1.8.2"
+    version = "0.0.1-beta"
 }
 
 repositories {
@@ -34,8 +34,8 @@ intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
         id = "dev.dd.transparent-statusbar"
-        name = "Transparent Status Bar"
-        version = "1.8.2"
+        name = "Transparent Status Bar [dd]"
+        version = "0.0.1-beta"
         ideaVersion {
             sinceBuild = "263"
             untilBuild = "263.*"

@@ -30,4 +30,6 @@ include(
 include(
     ":projects:ide-plugins:caret-trail",
     ":projects:ide-plugins:transparent-statusbar",
+    ":projects:ide-plugins:project-defaults",
+    ":projects:ide-plugins:tasks-sidebar",
 )

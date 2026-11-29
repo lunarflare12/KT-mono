@@ -6,11 +6,10 @@ plugins {
     alias(libs.plugins.test.logger)
 }
 
-// Версия совпадает с установленным плагином Kapri; корневой subprojects выставляет 1.0.0,
-// поэтому фиксируем её и после оценки проекта.
-version = "2.3.0"
+// Корневой subprojects выставляет 1.0.0, поэтому фиксируем 0.0.1-beta и после оценки проекта.
+version = "0.0.1-beta"
 afterEvaluate {
-    version = "2.3.0"
+    version = "0.0.1-beta"
 }
 
 repositories {
@@ -36,8 +35,8 @@ intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
         id = "dev.dd.caret-trail"
-        name = "Caret Trail"
-        version = "2.3.0"
+        name = "Caret Trail [dd]"
+        version = "0.0.1-beta"
         ideaVersion {
             sinceBuild = "263"
             untilBuild = "263.*"

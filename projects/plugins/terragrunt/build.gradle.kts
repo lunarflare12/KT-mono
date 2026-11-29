@@ -6,6 +6,13 @@ plugins {
     alias(libs.plugins.test.logger)
 }
 
+// Корневой subprojects выставляет 1.0.0; для бета-сборки 0.0.1-beta фиксируем версию в модуле,
+// чтобы не менять общую строку, затрагивающую остальные плагины.
+version = "0.0.1-beta"
+afterEvaluate {
+    version = "0.0.1-beta"
+}
+
 // Каталоги установленных IDE, под которые проверяется совместимость плагина
 val localIdes = listOf("/Applications/CLion.app", "/Applications/WebStorm.app")
 
@@ -36,7 +43,7 @@ intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
         id = "dev.dd.terragrunt"
-        name = "Terragrunt Support"
+        name = "Terragrunt Support [dd]"
         version = project.version.toString()
         ideaVersion {
             sinceBuild = "263"

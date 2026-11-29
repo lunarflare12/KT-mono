@@ -1,0 +1,66 @@
+<idea-plugin>
+  <id>local.dd.project.defaults</id>
+  <name>DD Project Defaults [dd]</name>
+  <version>0.0.1-beta</version>
+  <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
+  <description><![CDATA[
+    <p><b>Beta:</b> this is a beta build.</p>
+    <p>Applies a swappable <b>Project Template</b> when a project is opened: tool window layout,
+    the More Tool Windows (⋮) button side, stripe-button visibility, and toolbar actions.</p>
+    <ul>
+      <li>templates live in <code>~/.config/dd-project-defaults/templates/*.yaml</code> — no layout
+          positions are hardcoded in the plugin;</li>
+      <li>one template is marked as default and is applied on every project open, except paths
+          listed in the exclusion list (also in the config, not in code);</li>
+      <li>Settings | Tools | Project Templates: list, create, capture from the current project,
+          duplicate, rename, delete, set default;</li>
+      <li>actions to apply the default template to the current project or to all open projects.</li>
+    </ul>
+  ]]></description>
+  <change-notes><![CDATA[
+    <p>0.0.1-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+    </ul>
+    <p>1.2.2</p>
+    <ul>
+      <li>Re-hide stripe buttons when a tool window is auto-shown after apply
+          (Notifications balloon can put the bell back on the stripe).</li>
+    </ul>
+    <p>1.2.1</p>
+    <ul>
+      <li>Hide stripe buttons in the new UI via hideToolWindow(removeFromStripe), because
+          setShowStripeButton is ignored there (e.g. the Notifications bell).</li>
+    </ul>
+    <p>1.2.0</p>
+    <ul>
+      <li>Renamed the concept from a single hardcoded default to swappable Project Templates.</li>
+      <li>Layout, ⋮ button, stripe buttons and toolbar removals come from YAML only.</li>
+      <li>Ships a default <code>dd-minimal</code> template: Structure on the right, ⋮ on the right,
+          Notifications stripe button hidden, Atom Material Icons toolbar groups removed.</li>
+    </ul>
+  ]]></change-notes>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <postStartupActivity implementation="dev.dd.projectdefaults.ProjectDefaultsStartup"/>
+    <applicationConfigurable parentId="tools" id="dd.project.templates"
+        displayName="Project Templates" instance="dev.dd.projectdefaults.ProjectDefaultsConfigurable"/>
+  </extensions>
+  <actions>
+    <group id="dd.projectdefaults.Actions" text="Project Templates" popup="true">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <action id="dd.projectdefaults.ApplyToCurrent"
+          class="dev.dd.projectdefaults.ApplyTemplateToCurrentAction"
+          text="Apply Project Template to Current Project"
+          description="Apply the default Project Template to this project"/>
+      <action id="dd.projectdefaults.ApplyToAllOpen"
+          class="dev.dd.projectdefaults.ApplyTemplateToAllOpenAction"
+          text="Apply Project Template to All Open Projects"
+          description="Apply the default Project Template to every open project"/>
+      <action id="dd.projectdefaults.Capture"
+          class="dev.dd.projectdefaults.CaptureTemplateAction"
+          text="Capture Project Template from Current Project"
+          description="Save the current project's layout as a new template"/>
+    </group>
+  </actions>
+</idea-plugin>

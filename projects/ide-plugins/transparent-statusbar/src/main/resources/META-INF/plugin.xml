@@ -1,9 +1,10 @@
 <idea-plugin>
   <id>dev.dd.transparent-statusbar</id>
-  <name>Transparent Status Bar</name>
-  <version>1.8.2</version>
+  <name>Transparent Status Bar [dd]</name>
+  <version>0.0.1-beta</version>
   <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
   <description><![CDATA[
+    <p><b>Beta:</b> this is a beta build.</p>
     <p>Makes the IDE status bar transparent and lets it float over the bottom edge of the editor, so the
     content uses the full height of the window instead of stopping above an opaque bar.</p>
     <ul>
@@ -13,8 +14,15 @@
       <li>flicker-free: the area under the bar is composited synchronously, without a repaint timer;</li>
       <li>applied automatically to every open project; no configuration required.</li>
     </ul>
+    <p><b>Screenshots</b></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/ide-plugins/transparent-statusbar/docs/screenshots/01-code-under-transparent-status-bar.png" alt="Code under the transparent status bar"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/ide-plugins/transparent-statusbar/docs/screenshots/01b-status-bar-closeup.png" alt="Status bar close-up"/></p>
   ]]></description>
   <change-notes><![CDATA[
+    <p>0.0.1-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+    </ul>
     <p>1.8.2</p>
     <ul>
       <li>Fixed flicker under the status bar by compositing it synchronously; the periodic repaint timer is gone.</li>
