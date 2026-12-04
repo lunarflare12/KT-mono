@@ -22,11 +22,7 @@
     <p>0.0.1-beta</p>
     <ul>
       <li>This is a beta build.</li>
-    </ul>
-    <p>1.8.2</p>
-    <ul>
-      <li>Fixed flicker under the status bar by compositing it synchronously; the periodic repaint timer is gone.</li>
-      <li>Code rewritten in idiomatic Kotlin; behaviour is unchanged.</li>
+      <li>The area under the status bar is composited synchronously, without a periodic repaint timer.</li>
     </ul>
   ]]></change-notes>
   <depends>com.intellij.modules.platform</depends>

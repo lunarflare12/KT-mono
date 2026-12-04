@@ -19,10 +19,7 @@
     <ul>
       <li>This is a beta build.</li>
       <li>Profile dialog: service selector, token fields, Test connection. Tokens go to the IDE password safe, not to settings XML.</li>
-    </ul>
-    <p>1.0.0</p>
-    <ul>
-      <li>Skeleton aligned with the UI mockup: profiles, list table, Kanban and a detail pane. Unconnected state is empty.</li>
+      <li>Profiles, list table, Kanban and a detail pane. Unconnected state is empty.</li>
     </ul>
   ]]></change-notes>
   <depends>com.intellij.modules.platform</depends>

@@ -21,36 +21,8 @@
     <p>0.0.3-beta</p>
     <ul>
       <li>This is a beta build.</li>
-      <li>Plugin name is now plain <code>Project Defaults</code>, without a suffix.</li>
-    </ul>
-    <p>0.0.2-beta</p>
-    <ul>
-      <li>This is a beta build.</li>
-      <li>Restored the original plugin id <code>local.dd.project.defaults</code>.</li>
-    </ul>
-    <p>0.0.1-beta</p>
-    <ul>
-      <li>This is a beta build.</li>
-      <li>Uses only public IntelliJ Platform API (no internal API, no reflection).</li>
-      <li>Renamed to Project Defaults (plugin id <code>local.project.defaults</code>).
-          The bundled template is now <code>minimal</code>.</li>
-    </ul>
-    <p>1.2.2</p>
-    <ul>
-      <li>Re-hide stripe buttons when a tool window is auto-shown after apply
-          (Notifications balloon can put the bell back on the stripe).</li>
-    </ul>
-    <p>1.2.1</p>
-    <ul>
-      <li>Hide stripe buttons in the new UI via hideToolWindow(removeFromStripe), because
-          setShowStripeButton is ignored there (e.g. the Notifications bell).</li>
-    </ul>
-    <p>1.2.0</p>
-    <ul>
-      <li>Renamed the concept from a single hardcoded default to swappable Project Templates.</li>
-      <li>Layout, ⋮ button, stripe buttons and toolbar removals come from YAML only.</li>
-      <li>Ships a default <code>minimal</code> template: Structure on the right, ⋮ on the right,
-          Notifications stripe button hidden, Atom Material Icons toolbar groups removed.</li>
+      <li>Plugin name is plain <code>Project Defaults</code>, without a suffix.</li>
+      <li>Uses only public IntelliJ Platform API.</li>
     </ul>
   ]]></change-notes>
   <depends>com.intellij.modules.platform</depends>
