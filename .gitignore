@@ -1,0 +1,21 @@
+# Игнорируем кэш Gradle
+**/.gradle
+
+# Игнорируем результаты сборки
+**/build
+
+**/out
+
+**/.kotlintest
+
+.idea
+*.iml
+.DS_Store
+
+# Локальный кэш и песочницы IntelliJ Platform Gradle Plugin
+.intellijPlatform
+
+# Кэш компилятора Kotlin, логи и локальные настройки
+**/.kotlin
+*.log
+local.properties

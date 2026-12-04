@@ -1,0 +1,35 @@
+<idea-plugin>
+  <id>dev.dd.transparent-statusbar</id>
+  <name>Transparent Status Bar [dd]</name>
+  <version>0.0.1-beta</version>
+  <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
+  <description><![CDATA[
+    <p><b>Beta:</b> this is a beta build.</p>
+    <p>Makes the IDE status bar transparent and lets it float over the bottom edge of the editor, so the
+    content uses the full height of the window instead of stopping above an opaque bar.</p>
+    <ul>
+      <li>the editor and tool windows continue underneath the status bar; nothing is pushed up;</li>
+      <li>visible status bar widgets (for example the memory indicator, the read-only lock and MCP status)
+          get a compact dark rounded background, aligned to the right edge;</li>
+      <li>flicker-free: the area under the bar is composited synchronously, without a repaint timer;</li>
+      <li>applied automatically to every open project; no configuration required.</li>
+    </ul>
+    <p><b>Screenshots</b></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/ide-plugins/transparent-statusbar/docs/screenshots/01-code-under-transparent-status-bar.png" alt="Code under the transparent status bar"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/ide-plugins/transparent-statusbar/docs/screenshots/01b-status-bar-closeup.png" alt="Status bar close-up"/></p>
+  ]]></description>
+  <change-notes><![CDATA[
+    <p>0.0.1-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+      <li>The area under the status bar is composited synchronously, without a periodic repaint timer.</li>
+    </ul>
+  ]]></change-notes>
+  <depends>com.intellij.modules.platform</depends>
+  <applicationListeners>
+    <listener class="dev.dd.statusbar.TransparentStatusBar" topic="com.intellij.openapi.project.ProjectManagerListener"/>
+  </applicationListeners>
+  <extensions defaultExtensionNs="com.intellij">
+    <postStartupActivity implementation="dev.dd.statusbar.TransparentStatusBarStartup"/>
+  </extensions>
+</idea-plugin>

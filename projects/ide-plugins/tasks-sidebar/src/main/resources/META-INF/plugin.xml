@@ -1,0 +1,34 @@
+<idea-plugin>
+  <id>dev.dd.tasks-sidebar</id>
+  <name>Tasks Sidebar [dd]</name>
+  <version>0.0.1-beta</version>
+  <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
+  <description><![CDATA[
+    <p><b>Beta:</b> this is a beta build.</p>
+    <p>Unified sidebar for tasks from <b>Jira</b> or <b>ClickUp</b>. Named profiles pick the tracker
+    and workspace; the same list, filters and Kanban board are used for both systems.</p>
+    <ul>
+      <li>several profiles per tracker kind, stored in settings, not hardcoded in the UI;</li>
+      <li>tool window with a profile sidebar, List and Kanban views, filters and a task detail pane;</li>
+      <li>Kanban columns To Do / In Progress / In Review / Done, plus close, comment and add-task actions;</li>
+      <li>profiles pick Jira or ClickUp and store API tokens in the IDE password safe; ClickUp can also fall back to a local token file.</li>
+    </ul>
+  ]]></description>
+  <change-notes><![CDATA[
+    <p>0.0.1-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+      <li>Profile dialog: service selector, token fields, Test connection. Tokens go to the IDE password safe, not to settings XML.</li>
+      <li>Profiles, list table, Kanban and a detail pane. Unconnected state is empty.</li>
+    </ul>
+  ]]></change-notes>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationConfigurable parentId="tools" id="dd.tasks.sidebar"
+        displayName="Tasks Sidebar [dd]" instance="dev.dd.taskssidebar.TasksSidebarConfigurable"/>
+    <toolWindow id="Tasks Sidebar" anchor="right" secondary="true"
+        icon="/icons/tasksSidebar.svg"
+        factoryClass="dev.dd.taskssidebar.ui.TasksSidebarToolWindowFactory"/>
+    <notificationGroup id="Tasks Sidebar [dd]" displayType="BALLOON" isLogByDefault="true"/>
+  </extensions>
+</idea-plugin>
