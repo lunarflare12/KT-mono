@@ -16,20 +16,20 @@ import java.time.ZoneId
 object TestSessions {
   fun preview(
     clock: Clock,
-    zone: ZoneId = TasksSidebarSession.MINSK,
+    zone: ZoneId = TasksSidebarSession.defaultZone,
   ): TasksSidebarSession {
     val settings = InMemorySettingsHolder(DefaultProfiles.settings())
     return TasksSidebarSession(
       settings = settings,
       registry =
-        ProviderRegistry(
-          settings = settings,
-          providers =
-            mapOf(
-              TrackerKind.JIRA to JiraStubProvider(clock, zone),
-              TrackerKind.CLICKUP to ClickUpStubProvider(clock, zone),
-            ),
+      ProviderRegistry(
+        settings = settings,
+        providers =
+        mapOf(
+          TrackerKind.JIRA to JiraStubProvider(clock, zone),
+          TrackerKind.CLICKUP to ClickUpStubProvider(clock, zone),
         ),
+      ),
       clock = clock,
       zone = zone,
     )

@@ -11,8 +11,7 @@ import java.nio.file.Path
 object ClickUpTokenFiles {
   const val DEFAULT_RELATIVE = ".config/dd-tasks-sidebar/clickup.token"
 
-  fun defaultPath(home: Path = Path.of(System.getProperty("user.home"))): Path =
-    home.resolve(".config").resolve("dd-tasks-sidebar").resolve("clickup.token")
+  fun defaultPath(home: Path = Path.of(System.getProperty("user.home"))): Path = home.resolve(".config").resolve("dd-tasks-sidebar").resolve("clickup.token")
 
   fun profileRelative(profileId: String): String {
     val safe = profileId.replace(Regex("[^A-Za-z0-9._-]"), "_")

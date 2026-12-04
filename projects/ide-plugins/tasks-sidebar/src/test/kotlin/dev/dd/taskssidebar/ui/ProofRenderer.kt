@@ -66,19 +66,19 @@ object ProofRenderer {
   ) {
     Files.createDirectories(directory)
     installDarkPreview()
-    val clock = Clock.system(TasksSidebarSession.MINSK)
+    val clock = Clock.system(TasksSidebarSession.defaultZone)
     val settings =
       InMemorySettingsHolder(
         TasksSidebarSettings(
           profiles =
-            listOf(
-              TaskProfile(
-                id = "live-clickup",
-                name = "Caprix ClickUp",
-                tracker = TrackerKind.CLICKUP,
-                workspace = "Dmitriy Dovguchev's Workspace",
-              ),
+          listOf(
+            TaskProfile(
+              id = "live-clickup",
+              name = "Work ClickUp",
+              tracker = TrackerKind.CLICKUP,
+              workspace = "DevOps Platform",
             ),
+          ),
           activeProfileId = "live-clickup",
         ),
       )
@@ -86,21 +86,21 @@ object ProofRenderer {
       TasksSidebarSession(
         settings = settings,
         registry =
-          ProviderRegistry(
-            settings = settings,
-            providers =
-              mapOf(
-                TrackerKind.JIRA to UnconnectedTaskProvider(TrackerKind.JIRA),
-                TrackerKind.CLICKUP to
-                  ClickUpTaskProvider(
-                    settings,
-                    clock,
-                    TasksSidebarSession.MINSK,
-                  ),
+        ProviderRegistry(
+          settings = settings,
+          providers =
+          mapOf(
+            TrackerKind.JIRA to UnconnectedTaskProvider(TrackerKind.JIRA),
+            TrackerKind.CLICKUP to
+              ClickUpTaskProvider(
+                settings,
+                clock,
+                TasksSidebarSession.defaultZone,
               ),
           ),
+        ),
         clock = clock,
-        zone = TasksSidebarSession.MINSK,
+        zone = TasksSidebarSession.defaultZone,
       )
     val panel = TasksSidebarPanel(session)
     panel.showListView()
@@ -156,38 +156,23 @@ object ProofRenderer {
   }
 
   fun caprixSession(): TasksSidebarSession {
-    val base = DefaultProfiles.settings()
-    val profiles =
-      base.profiles.map { profile ->
-        if (profile.id == DefaultProfiles.WORK_CLICKUP_ID) {
-          profile.copy(
-            name = "Caprix ClickUp",
-            workspace = "Dmitriy Dovguchev's Workspace",
-          )
-        } else {
-          profile
-        }
-      }
     val settings =
       InMemorySettingsHolder(
-        base.copy(
-          profiles = profiles,
-          activeProfileId = DefaultProfiles.WORK_CLICKUP_ID,
-        ),
+        DefaultProfiles.settings().copy(activeProfileId = DefaultProfiles.WORK_CLICKUP_ID),
       )
     return TasksSidebarSession(
       settings = settings,
       registry =
-        ProviderRegistry(
-          settings = settings,
-          providers =
-            mapOf(
-              TrackerKind.JIRA to JiraStubProvider(proofClock, TasksSidebarSession.MINSK),
-              TrackerKind.CLICKUP to ClickUpStubProvider(proofClock, TasksSidebarSession.MINSK),
-            ),
+      ProviderRegistry(
+        settings = settings,
+        providers =
+        mapOf(
+          TrackerKind.JIRA to JiraStubProvider(proofClock, TasksSidebarSession.defaultZone),
+          TrackerKind.CLICKUP to ClickUpStubProvider(proofClock, TasksSidebarSession.defaultZone),
         ),
+      ),
       clock = proofClock,
-      zone = TasksSidebarSession.MINSK,
+      zone = TasksSidebarSession.defaultZone,
     )
   }
 

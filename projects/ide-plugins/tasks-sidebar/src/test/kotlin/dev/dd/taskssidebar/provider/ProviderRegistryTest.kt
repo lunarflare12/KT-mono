@@ -15,10 +15,10 @@ class ProviderRegistryTest :
         ProviderRegistry(
           settings = settings,
           providers =
-            mapOf(
-              TrackerKind.JIRA to JiraStubProvider(),
-              TrackerKind.CLICKUP to ClickUpStubProvider(),
-            ),
+          mapOf(
+            TrackerKind.JIRA to JiraStubProvider(),
+            TrackerKind.CLICKUP to ClickUpStubProvider(),
+          ),
         )
       registry.current().shouldBeInstanceOf<ClickUpStubProvider>()
       settings.update(settings.settings().withActive("jira-devops"))

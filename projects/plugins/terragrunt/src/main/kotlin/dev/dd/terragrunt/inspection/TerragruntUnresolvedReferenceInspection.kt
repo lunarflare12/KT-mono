@@ -16,41 +16,40 @@ import dev.dd.terragruntmodel.HclScopes
  * а пути с неизвестным корнем (итераторы, переменные for) пропускаются.
  */
 class TerragruntUnresolvedReferenceInspection : LocalInspectionTool() {
-    override fun buildVisitor(
-        holder: ProblemsHolder,
-        isOnTheFly: Boolean,
-    ): PsiElementVisitor =
-        object : PsiElementVisitor() {
-            override fun visitElement(element: PsiElement) {
-                if (element is HclTraversal) check(element, holder)
-            }
-        }
-
-    private fun check(
-        traversal: HclTraversal,
-        holder: ProblemsHolder,
-    ) {
-        val file = traversal.containingFile as? HclFile ?: return
-        val scope = HclScopes.of(file)
-        val segments = scope.segmentsOf(traversal)
-        var current = scope.root(segments.firstOrNull()?.name ?: return) ?: return
-        for (index in 1 until segments.size) {
-            if (current.kind.computed) return
-            val segment = segments[index]
-            val next = current.member(segment.name)
-            if (next == null) {
-                if (current.members.complete) {
-                    val path = segments.take(index).joinToString(".") { it.name }
-                    holder.registerProblem(
-                        traversal,
-                        "Cannot resolve '${segment.name}' in '$path'",
-                        ProblemHighlightType.LIKE_UNKNOWN_SYMBOL,
-                        segment.range,
-                    )
-                }
-                return
-            }
-            current = next
-        }
+  override fun buildVisitor(
+    holder: ProblemsHolder,
+    isOnTheFly: Boolean,
+  ): PsiElementVisitor = object : PsiElementVisitor() {
+    override fun visitElement(element: PsiElement) {
+      if (element is HclTraversal) check(element, holder)
     }
+  }
+
+  private fun check(
+    traversal: HclTraversal,
+    holder: ProblemsHolder,
+  ) {
+    val file = traversal.containingFile as? HclFile ?: return
+    val scope = HclScopes.of(file)
+    val segments = scope.segmentsOf(traversal)
+    var current = scope.root(segments.firstOrNull()?.name ?: return) ?: return
+    for (index in 1 until segments.size) {
+      if (current.kind.computed) return
+      val segment = segments[index]
+      val next = current.member(segment.name)
+      if (next == null) {
+        if (current.members.complete) {
+          val path = segments.take(index).joinToString(".") { it.name }
+          holder.registerProblem(
+            traversal,
+            "Cannot resolve '${segment.name}' in '$path'",
+            ProblemHighlightType.LIKE_UNKNOWN_SYMBOL,
+            segment.range,
+          )
+        }
+        return
+      }
+      current = next
+    }
+  }
 }

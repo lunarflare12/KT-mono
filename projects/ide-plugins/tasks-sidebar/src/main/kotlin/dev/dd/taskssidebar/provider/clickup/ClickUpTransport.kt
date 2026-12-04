@@ -43,11 +43,10 @@ class ClickUpHttpTransport(
     path: String,
     query: Map<String, String>,
     body: String?,
-  ): String =
-    ClickUpRateLimits.executeWithRetry(
-      attempt = { sendOnce(method, path, query, body) },
-      sleeper = sleeper,
-    )
+  ): String = ClickUpRateLimits.executeWithRetry(
+    attempt = { sendOnce(method, path, query, body) },
+    sleeper = sleeper,
+  )
 
   private fun sendOnce(
     method: String,

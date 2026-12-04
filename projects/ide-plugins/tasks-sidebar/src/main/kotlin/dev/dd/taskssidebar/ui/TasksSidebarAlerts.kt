@@ -36,6 +36,5 @@ object TasksSidebarAlerts {
     error(message)
   }
 
-  fun isExpected(error: Throwable): Boolean =
-    error is TrackerException || generateSequence(error) { it.cause }.any { it is TrackerException }
+  fun isExpected(error: Throwable): Boolean = error is TrackerException || generateSequence(error) { it.cause }.any { it is TrackerException }
 }

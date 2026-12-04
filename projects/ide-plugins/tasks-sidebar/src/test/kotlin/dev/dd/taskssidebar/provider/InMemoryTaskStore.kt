@@ -29,18 +29,16 @@ internal class InMemoryTaskStore(
   fun listTasks(
     profileId: String,
     filter: TaskFilter,
-  ): List<Task> =
-    tasks.values
-      .filter { task -> task.profileId == profileId }
-      .filter { task -> TaskFilters.matches(task, filter, currentUser, clock, zone) }
-      .sortedByDescending { it.updatedAt }
+  ): List<Task> = tasks.values
+    .filter { task -> task.profileId == profileId }
+    .filter { task -> TaskFilters.matches(task, filter, currentUser, clock, zone) }
+    .sortedByDescending { it.updatedAt }
 
-  fun availableTags(profileId: String): List<String> =
-    tasks.values
-      .filter { it.profileId == profileId }
-      .flatMap { it.tags }
-      .distinct()
-      .sorted()
+  fun availableTags(profileId: String): List<String> = tasks.values
+    .filter { it.profileId == profileId }
+    .flatMap { it.tags }
+    .distinct()
+    .sorted()
 
   fun searchAssignees(query: String): List<User> {
     val needle = query.trim()

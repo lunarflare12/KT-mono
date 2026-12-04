@@ -33,13 +33,12 @@ object DefaultConnectionTester : ConnectionTester {
     }
   }
 
-  private fun testClickUp(token: String): ConnectionTestResult =
-    runCatching {
-      val user = ClickUpClient(ClickUpHttpTransport(token)).getUser()
-      ConnectionTestResult(true, "Connected as ${user.username}")
-    }.getOrElse { error ->
-      ConnectionTestResult(false, safeMessage(error, "ClickUp"))
-    }
+  private fun testClickUp(token: String): ConnectionTestResult = runCatching {
+    val user = ClickUpClient(ClickUpHttpTransport(token)).getUser()
+    ConnectionTestResult(true, "Connected as ${user.username}")
+  }.getOrElse { error ->
+    ConnectionTestResult(false, safeMessage(error, "ClickUp"))
+  }
 
   private fun testJira(
     draft: ProfileDraft,

@@ -56,10 +56,9 @@ class UnconnectedTaskProvider(
   companion object {
     val UNAVAILABLE_USER: User = User(id = "", displayName = "")
 
-    fun all(): Map<TrackerKind, TaskProvider> =
-      mapOf(
-        TrackerKind.JIRA to UnconnectedTaskProvider(TrackerKind.JIRA),
-        TrackerKind.CLICKUP to UnconnectedTaskProvider(TrackerKind.CLICKUP),
-      )
+    fun all(): Map<TrackerKind, TaskProvider> = mapOf(
+      TrackerKind.JIRA to UnconnectedTaskProvider(TrackerKind.JIRA),
+      TrackerKind.CLICKUP to UnconnectedTaskProvider(TrackerKind.CLICKUP),
+    )
   }
 }

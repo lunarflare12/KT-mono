@@ -31,20 +31,21 @@ class TasksSidebarSession(
   fun provider(): TaskProvider = registry.current()
 
   companion object {
-    val MINSK: ZoneId = ZoneId.of("Europe/Minsk")
+    /** Часовой пояс из tasks-sidebar/defaults.yaml. Если файла нет — системный. */
+    val defaultZone: ZoneId = loadDefaultZone()
 
     fun empty(
       clock: Clock,
-      zone: ZoneId = MINSK,
+      zone: ZoneId = defaultZone,
     ): TasksSidebarSession {
       val settings = InMemorySettingsHolder()
       return TasksSidebarSession(
         settings = settings,
         registry =
-          ProviderRegistry(
-            settings = settings,
-            providers = UnconnectedTaskProvider.all(),
-          ),
+        ProviderRegistry(
+          settings = settings,
+          providers = UnconnectedTaskProvider.all(),
+        ),
         clock = clock,
         zone = zone,
       )
@@ -52,21 +53,21 @@ class TasksSidebarSession(
 
     fun fromIde(): TasksSidebarSession {
       val settings = TasksSidebarSettingsStore.getInstance()
-      val clock = Clock.system(MINSK)
+      val clock = Clock.system(defaultZone)
       val secrets = PasswordSafeSecretStore()
       return TasksSidebarSession(
         settings = settings,
         registry =
-          ProviderRegistry(
-            settings = settings,
-            providers =
-              mapOf(
-                TrackerKind.JIRA to JiraTaskProvider(settings, clock, MINSK, secrets),
-                TrackerKind.CLICKUP to ClickUpTaskProvider(settings, clock, MINSK, secrets),
-              ),
+        ProviderRegistry(
+          settings = settings,
+          providers =
+          mapOf(
+            TrackerKind.JIRA to JiraTaskProvider(settings, clock, defaultZone, secrets),
+            TrackerKind.CLICKUP to ClickUpTaskProvider(settings, clock, defaultZone, secrets),
           ),
+        ),
         clock = clock,
-        zone = MINSK,
+        zone = defaultZone,
         secrets = secrets,
         onManageProfiles = {
           com.intellij.openapi.options.ShowSettingsUtil
@@ -74,6 +75,16 @@ class TasksSidebarSession(
             .showSettingsDialog(null, TasksSidebarConfigurable::class.java)
         },
       )
+    }
+
+    private fun loadDefaultZone(): ZoneId {
+      val text =
+        TasksSidebarSession::class.java
+          .getResourceAsStream("/tasks-sidebar/defaults.yaml")
+          ?.bufferedReader()
+          ?.use { reader -> reader.readText() }
+      val zoneId = text?.let { source -> Regex("(?m)^zone:\\s*(\\S+)").find(source)?.groupValues?.get(1) }
+      return zoneId?.let { id -> runCatching { ZoneId.of(id) }.getOrNull() } ?: ZoneId.systemDefault()
     }
   }
 }

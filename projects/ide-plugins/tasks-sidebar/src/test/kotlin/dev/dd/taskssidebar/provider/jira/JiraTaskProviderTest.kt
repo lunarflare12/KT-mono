@@ -32,16 +32,16 @@ class JiraTaskProviderTest :
         InMemorySettingsHolder(
           TasksSidebarSettings(
             profiles =
-              listOf(
-                TaskProfile(
-                  id = "jira-1",
-                  name = "Work Jira",
-                  tracker = TrackerKind.JIRA,
-                  workspace = "Work Jira",
-                  siteUrl = "https://example.atlassian.net",
-                  email = "dana@example.test",
-                ),
+            listOf(
+              TaskProfile(
+                id = "jira-1",
+                name = "Work Jira",
+                tracker = TrackerKind.JIRA,
+                workspace = "Work Jira",
+                siteUrl = "https://example.atlassian.net",
+                email = "dana@example.test",
               ),
+            ),
             activeProfileId = "jira-1",
           ),
         )

@@ -14,33 +14,33 @@ import com.intellij.openapi.startup.ProjectActivity
  * CaretTrail.editorCreated повторно уже прикреплённые редакторы пропускает.
  */
 class CaretTrailStartup : ProjectActivity {
-    override suspend fun execute(project: Project) {
-        ApplicationManager.getApplication().invokeLater {
-            CaretTrailProof.install()
-            if (alreadyAttached) {
-                return@invokeLater
-            }
-            alreadyAttached = true
-            try {
-                val factory = EditorFactory.getInstance()
-                val trail = CaretTrail()
-                factory.addEditorFactoryListener(trail, ApplicationManager.getApplication())
-                var count = 0
-                for (editor in factory.allEditors) {
-                    trail.editorCreated(EditorFactoryEvent(factory, editor))
-                    count++
-                }
-                LOG.info("CaretTrail: attached via EditorFactory, existing editors=$count")
-            } catch (error: Throwable) {
-                LOG.warn("CaretTrail: startup attach failed", error)
-            }
+  override suspend fun execute(project: Project) {
+    ApplicationManager.getApplication().invokeLater {
+      CaretTrailProof.install()
+      if (alreadyAttached) {
+        return@invokeLater
+      }
+      alreadyAttached = true
+      try {
+        val factory = EditorFactory.getInstance()
+        val trail = CaretTrail()
+        factory.addEditorFactoryListener(trail, ApplicationManager.getApplication())
+        var count = 0
+        for (editor in factory.allEditors) {
+          trail.editorCreated(EditorFactoryEvent(factory, editor))
+          count++
         }
+        LOG.info("CaretTrail: attached via EditorFactory, existing editors=$count")
+      } catch (error: Throwable) {
+        LOG.warn("CaretTrail: startup attach failed", error)
+      }
     }
+  }
 
-    companion object {
-        private val LOG = Logger.getInstance(CaretTrailStartup::class.java)
+  companion object {
+    private val LOG = Logger.getInstance(CaretTrailStartup::class.java)
 
-        @Volatile
-        private var alreadyAttached = false
-    }
+    @Volatile
+    private var alreadyAttached = false
+  }
 }

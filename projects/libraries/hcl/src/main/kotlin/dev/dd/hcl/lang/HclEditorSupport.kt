@@ -8,35 +8,35 @@ import com.intellij.psi.tree.IElementType
 
 /** Парные скобки для подсветки и автозакрытия. */
 public class HclBraceMatcher : PairedBraceMatcher {
-    private val pairs =
-        arrayOf(
-            BracePair(HclTokenTypes.LBRACE, HclTokenTypes.RBRACE, true),
-            BracePair(HclTokenTypes.LBRACKET, HclTokenTypes.RBRACKET, false),
-            BracePair(HclTokenTypes.LPAREN, HclTokenTypes.RPAREN, false),
-        )
+  private val pairs =
+    arrayOf(
+      BracePair(HclTokenTypes.LBRACE, HclTokenTypes.RBRACE, true),
+      BracePair(HclTokenTypes.LBRACKET, HclTokenTypes.RBRACKET, false),
+      BracePair(HclTokenTypes.LPAREN, HclTokenTypes.RPAREN, false),
+    )
 
-    override fun getPairs(): Array<BracePair> = pairs
+  override fun getPairs(): Array<BracePair> = pairs
 
-    override fun isPairedBracesAllowedBeforeType(
-        lbraceType: IElementType,
-        contextType: IElementType?,
-    ): Boolean = true
+  override fun isPairedBracesAllowedBeforeType(
+    lbraceType: IElementType,
+    contextType: IElementType?,
+  ): Boolean = true
 
-    override fun getCodeConstructStart(
-        file: PsiFile?,
-        openingBraceOffset: Int,
-    ): Int = openingBraceOffset
+  override fun getCodeConstructStart(
+    file: PsiFile?,
+    openingBraceOffset: Int,
+  ): Int = openingBraceOffset
 }
 
 /** Комментирование строк (#) и блоков. */
 public class HclCommenter : Commenter {
-    override fun getLineCommentPrefix(): String = "# "
+  override fun getLineCommentPrefix(): String = "# "
 
-    override fun getBlockCommentPrefix(): String = "/*"
+  override fun getBlockCommentPrefix(): String = "/*"
 
-    override fun getBlockCommentSuffix(): String = "*/"
+  override fun getBlockCommentSuffix(): String = "*/"
 
-    override fun getCommentedBlockCommentPrefix(): String? = null
+  override fun getCommentedBlockCommentPrefix(): String? = null
 
-    override fun getCommentedBlockCommentSuffix(): String? = null
+  override fun getCommentedBlockCommentSuffix(): String? = null
 }

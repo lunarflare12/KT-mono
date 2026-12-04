@@ -15,28 +15,26 @@ class ClickUpClient(
     return readUser(root.obj("user") ?: root)
   }
 
-  fun listTeams(): List<ClickUpTeam> =
-    parseJson(transport.exchange("GET", "/team"))
-      .asObj()
-      .arr("teams")
-      .map { team ->
-        val obj = team.asObj()
-        ClickUpTeam(
-          id = obj.str("id"),
-          name = obj.str("name"),
-          members =
-            obj.arr("members").mapNotNull { member ->
-              val user = member.asObj().obj("user") ?: return@mapNotNull null
-              readUser(user)
-            },
-        )
-      }
+  fun listTeams(): List<ClickUpTeam> = parseJson(transport.exchange("GET", "/team"))
+    .asObj()
+    .arr("teams")
+    .map { team ->
+      val obj = team.asObj()
+      ClickUpTeam(
+        id = obj.str("id"),
+        name = obj.str("name"),
+        members =
+        obj.arr("members").mapNotNull { member ->
+          val user = member.asObj().obj("user") ?: return@mapNotNull null
+          readUser(user)
+        },
+      )
+    }
 
-  fun listSpaces(teamId: String): List<ClickUpSpace> =
-    parseJson(transport.exchange("GET", "/team/$teamId/space"))
-      .asObj()
-      .arr("spaces")
-      .map { space -> readSpace(space.asObj(), teamId) }
+  fun listSpaces(teamId: String): List<ClickUpSpace> = parseJson(transport.exchange("GET", "/team/$teamId/space"))
+    .asObj()
+    .arr("spaces")
+    .map { space -> readSpace(space.asObj(), teamId) }
 
   fun getSpace(spaceId: String): ClickUpSpace {
     val obj = parseJson(transport.exchange("GET", "/space/$spaceId")).asObj()
@@ -49,31 +47,28 @@ class ClickUpClient(
     return readSpace(obj, teamId)
   }
 
-  fun listFolders(spaceId: String): List<ClickUpFolder> =
-    parseJson(transport.exchange("GET", "/space/$spaceId/folder"))
-      .asObj()
-      .arr("folders")
-      .map { folder ->
-        val obj = folder.asObj()
-        ClickUpFolder(id = obj.str("id"), name = obj.str("name"))
-      }
+  fun listFolders(spaceId: String): List<ClickUpFolder> = parseJson(transport.exchange("GET", "/space/$spaceId/folder"))
+    .asObj()
+    .arr("folders")
+    .map { folder ->
+      val obj = folder.asObj()
+      ClickUpFolder(id = obj.str("id"), name = obj.str("name"))
+    }
 
-  fun listFolderlessLists(spaceId: String): List<ClickUpList> =
-    readLists(parseJson(transport.exchange("GET", "/space/$spaceId/list")).asObj(), spaceId)
+  fun listFolderlessLists(spaceId: String): List<ClickUpList> = readLists(parseJson(transport.exchange("GET", "/space/$spaceId/list")).asObj(), spaceId)
 
-  fun listFolderLists(folderId: String): List<ClickUpList> =
-    readLists(parseJson(transport.exchange("GET", "/folder/$folderId/list")).asObj())
+  fun listFolderLists(folderId: String): List<ClickUpList> = readLists(parseJson(transport.exchange("GET", "/folder/$folderId/list")).asObj())
 
   fun getList(listId: String): ClickUpList {
     val obj = parseJson(transport.exchange("GET", "/list/$listId")).asObj()
     return readList(
       obj,
       spaceId =
-        obj
-          .obj("space")
-          ?.str("id")
-          .orEmpty()
-          .ifEmpty { obj.str("space_id") },
+      obj
+        .obj("space")
+        ?.str("id")
+        .orEmpty()
+        .ifEmpty { obj.str("space_id") },
     )
   }
 
@@ -113,15 +108,14 @@ class ClickUpClient(
     return ClickUpTaskPage(tasks = pageTasks, page = page, lastPage = last || pageTasks.isEmpty())
   }
 
-  fun listComments(taskId: String): List<Pair<String, Pair<ClickUpUser, String>>> =
-    parseJson(transport.exchange("GET", "/task/$taskId/comment"))
-      .asObj()
-      .arr("comments")
-      .map { comment ->
-        val obj = comment.asObj()
-        val user = readUser(obj.obj("user") ?: obj.obj("commented_by") ?: obj)
-        obj.str("id") to (user to obj.str("comment_text"))
-      }
+  fun listComments(taskId: String): List<Pair<String, Pair<ClickUpUser, String>>> = parseJson(transport.exchange("GET", "/task/$taskId/comment"))
+    .asObj()
+    .arr("comments")
+    .map { comment ->
+      val obj = comment.asObj()
+      val user = readUser(obj.obj("user") ?: obj.obj("commented_by") ?: obj)
+      obj.str("id") to (user to obj.str("comment_text"))
+    }
 
   fun addComment(
     taskId: String,
@@ -229,23 +223,21 @@ class ClickUpClient(
   private fun readSpace(
     obj: JsonObject,
     teamId: String,
-  ): ClickUpSpace =
-    ClickUpSpace(
-      id = obj.str("id"),
-      name = obj.str("name"),
-      teamId = teamId,
-      statuses = readStatuses(obj),
-    )
+  ): ClickUpSpace = ClickUpSpace(
+    id = obj.str("id"),
+    name = obj.str("name"),
+    teamId = teamId,
+    statuses = readStatuses(obj),
+  )
 
-  private fun readStatuses(obj: JsonObject): List<ClickUpListStatus> =
-    obj.arr("statuses").map { status ->
-      val item = status.asObj()
-      ClickUpListStatus(
-        name = item.str("status").ifEmpty { item.str("name") },
-        type = item.str("type"),
-        id = item.str("id").ifEmpty { item.str("status_id") },
-      )
-    }
+  private fun readStatuses(obj: JsonObject): List<ClickUpListStatus> = obj.arr("statuses").map { status ->
+    val item = status.asObj()
+    ClickUpListStatus(
+      name = item.str("status").ifEmpty { item.str("name") },
+      type = item.str("type"),
+      id = item.str("id").ifEmpty { item.str("status_id") },
+    )
+  }
 
   private fun readTask(obj: JsonObject): ClickUpRawTask {
     val status = obj.obj("status")

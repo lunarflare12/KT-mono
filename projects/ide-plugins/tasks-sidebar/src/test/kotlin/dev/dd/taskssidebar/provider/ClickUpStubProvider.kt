@@ -1,5 +1,6 @@
 package dev.dd.taskssidebar.provider
 
+import dev.dd.taskssidebar.TasksSidebarSession
 import dev.dd.taskssidebar.config.TrackerKind
 import dev.dd.taskssidebar.model.Comment
 import dev.dd.taskssidebar.model.Status
@@ -14,7 +15,7 @@ import java.time.ZoneId
  */
 class ClickUpStubProvider(
   clock: Clock = Clock.systemDefaultZone(),
-  zone: ZoneId = ZoneId.of("Europe/Minsk"),
+  zone: ZoneId = TasksSidebarSession.defaultZone,
 ) : TaskProvider {
   private val store =
     InMemoryTaskStore(

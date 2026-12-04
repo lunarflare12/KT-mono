@@ -60,20 +60,19 @@ class JiraClient(
       statusCategory = status?.obj("statusCategory")?.str("key").orEmpty(),
       priorityName = fields.obj("priority")?.str("name").orEmpty(),
       assignee =
-        assignee?.let { user ->
-          JiraUser(
-            id = user.str("accountId").ifEmpty { user.str("name") },
-            displayName = user.str("displayName"),
-          )
-        },
+      assignee?.let { user ->
+        JiraUser(
+          id = user.str("accountId").ifEmpty { user.str("name") },
+          displayName = user.str("displayName"),
+        )
+      },
       labels = fields.arr("labels").map { it.asString },
       due = fields.str("duedate"),
       updated = fields.str("updated"),
     )
   }
 
-  private fun escape(text: String): String =
-    com.google.gson
-      .JsonPrimitive(text)
-      .toString()
+  private fun escape(text: String): String = com.google.gson
+    .JsonPrimitive(text)
+    .toString()
 }

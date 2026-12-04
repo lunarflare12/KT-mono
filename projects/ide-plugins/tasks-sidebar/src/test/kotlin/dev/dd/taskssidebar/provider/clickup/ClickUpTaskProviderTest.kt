@@ -38,14 +38,14 @@ class ClickUpTaskProviderTest :
         InMemorySettingsHolder(
           TasksSidebarSettings(
             profiles =
-              listOf(
-                TaskProfile(
-                  id = "cu",
-                  name = "My ClickUp",
-                  tracker = TrackerKind.CLICKUP,
-                  workspace = "Dana Workspace",
-                ),
+            listOf(
+              TaskProfile(
+                id = "cu",
+                name = "My ClickUp",
+                tracker = TrackerKind.CLICKUP,
+                workspace = "Dana Workspace",
               ),
+            ),
             activeProfileId = "cu",
           ),
         )

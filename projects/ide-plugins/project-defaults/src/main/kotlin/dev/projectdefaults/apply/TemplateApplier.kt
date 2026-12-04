@@ -284,17 +284,15 @@ object TemplateApplier {
     }
   }
 
-  private fun hiddenIds(template: ProjectTemplate): List<String> =
-    template.toolWindows
-      .filter { spec -> spec.showStripeButton == false }
-      .map { it.id }
+  private fun hiddenIds(template: ProjectTemplate): List<String> = template.toolWindows
+    .filter { spec -> spec.showStripeButton == false }
+    .map { it.id }
 
-  private fun snapshotOf(window: ToolWindow): StripeSnapshot =
-    StripeSnapshot(
-      visible = window.isVisible,
-      showStripeButton = window.isShowStripeButton,
-      available = window.isAvailable,
-    )
+  private fun snapshotOf(window: ToolWindow): StripeSnapshot = StripeSnapshot(
+    visible = window.isVisible,
+    showStripeButton = window.isShowStripeButton,
+    available = window.isAvailable,
+  )
 
   /**
    * Повторно применяет `show_stripe_button: false`, если окно из шаблона
@@ -441,14 +439,13 @@ object TemplateApplier {
     log.info("ProjectDefaults: format-on-save enabled for ${project.basePath ?: project.name}")
   }
 
-  fun parseAnchor(raw: String): ToolWindowAnchor? =
-    when (raw.trim().lowercase()) {
-      "left" -> ToolWindowAnchor.LEFT
-      "right" -> ToolWindowAnchor.RIGHT
-      "top" -> ToolWindowAnchor.TOP
-      "bottom" -> ToolWindowAnchor.BOTTOM
-      else -> null
-    }
+  fun parseAnchor(raw: String): ToolWindowAnchor? = when (raw.trim().lowercase()) {
+    "left" -> ToolWindowAnchor.LEFT
+    "right" -> ToolWindowAnchor.RIGHT
+    "top" -> ToolWindowAnchor.TOP
+    "bottom" -> ToolWindowAnchor.BOTTOM
+    else -> null
+  }
 
   private val STRIPE_LISTENER_KEY = Key.create<Boolean>("projectdefaults.stripeListener")
   private val APPLY_STARTED_AT_KEY = Key.create<Long>("projectdefaults.applyStartedAt")

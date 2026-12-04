@@ -35,10 +35,9 @@ class ProfileTokens(
     )
   }
 
-  fun jiraToken(profile: TaskProfile?): String? =
-    profile
-      ?.id
-      ?.let { secrets.getToken(it) }
-      ?.trim()
-      ?.ifEmpty { null }
+  fun jiraToken(profile: TaskProfile?): String? = profile
+    ?.id
+    ?.let { secrets.getToken(it) }
+    ?.trim()
+    ?.ifEmpty { null }
 }

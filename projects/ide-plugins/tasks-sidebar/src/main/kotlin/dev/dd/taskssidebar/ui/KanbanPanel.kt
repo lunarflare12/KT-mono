@@ -214,23 +214,21 @@ class KanbanPanel(
       }
     }
 
-    private fun dropHandler(): TransferHandler =
-      object : TransferHandler() {
-        override fun canImport(support: TransferSupport): Boolean = TaskTransfer.taskId(support) != null
+    private fun dropHandler(): TransferHandler = object : TransferHandler() {
+      override fun canImport(support: TransferSupport): Boolean = TaskTransfer.taskId(support) != null
 
-        override fun importData(support: TransferSupport): Boolean {
-          val id = TaskTransfer.taskId(support) ?: return false
-          onMove(id, column)
-          return true
-        }
+      override fun importData(support: TransferSupport): Boolean {
+        val id = TaskTransfer.taskId(support) ?: return false
+        onMove(id, column)
+        return true
       }
+    }
   }
 
   companion object {
-    fun defaultColumns(): List<BoardColumn> =
-      Status.entries.map { status ->
-        BoardColumn(key = status.name, label = status.columnLabel(), mapped = status)
-      }
+    fun defaultColumns(): List<BoardColumn> = Status.entries.map { status ->
+      BoardColumn(key = status.name, label = status.columnLabel(), mapped = status)
+    }
 
     fun belongs(
       task: Task,

@@ -46,10 +46,9 @@ interface TaskProvider {
   fun availableColumns(
     profileId: String,
     listId: String?,
-  ): List<BoardColumn> =
-    Status.entries.map { status ->
-      BoardColumn(key = status.name, label = status.columnLabel(), mapped = status)
-    }
+  ): List<BoardColumn> = Status.entries.map { status ->
+    BoardColumn(key = status.name, label = status.columnLabel(), mapped = status)
+  }
 
   fun listComments(
     profileId: String,

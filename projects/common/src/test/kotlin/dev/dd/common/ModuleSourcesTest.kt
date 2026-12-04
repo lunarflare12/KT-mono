@@ -6,29 +6,29 @@ import io.kotest.matchers.shouldBe
 
 /** Локальные пути модулей из поля `source`. */
 class ModuleSourcesTest :
-    StringSpec({
-        "double slash subdirectory becomes plain path" {
-            ModuleSources.localPath("../../modules//vpc") shouldBe "../../modules/vpc"
-        }
+  StringSpec({
+    "double slash subdirectory becomes plain path" {
+      ModuleSources.localPath("../../modules//vpc") shouldBe "../../modules/vpc"
+    }
 
-        "absolute path keeps leading slash and drops query" {
-            ModuleSources.localPath("/abs/modules//vpc?ref=v1") shouldBe "/abs/modules/vpc"
-        }
+    "absolute path keeps leading slash and drops query" {
+      ModuleSources.localPath("/abs/modules//vpc?ref=v1") shouldBe "/abs/modules/vpc"
+    }
 
-        "current and parent directories are local" {
-            ModuleSources.localPath(".") shouldBe "."
-            ModuleSources.localPath("./child") shouldBe "./child"
-        }
+    "current and parent directories are local" {
+      ModuleSources.localPath(".") shouldBe "."
+      ModuleSources.localPath("./child") shouldBe "./child"
+    }
 
-        "git source is remote" {
-            ModuleSources.localPath("git::https://example.com/modules.git//vpc?ref=v1").shouldBeNull()
-        }
+    "git source is remote" {
+      ModuleSources.localPath("git::https://example.com/modules.git//vpc?ref=v1").shouldBeNull()
+    }
 
-        "registry protocol source is remote" {
-            ModuleSources.localPath("tfr:///terraform-aws-modules/vpc/aws?version=5.0.0").shouldBeNull()
-        }
+    "registry protocol source is remote" {
+      ModuleSources.localPath("tfr:///terraform-aws-modules/vpc/aws?version=5.0.0").shouldBeNull()
+    }
 
-        "bare registry address is remote" {
-            ModuleSources.localPath("terraform-aws-modules/vpc/aws").shouldBeNull()
-        }
-    })
+    "bare registry address is remote" {
+      ModuleSources.localPath("terraform-aws-modules/vpc/aws").shouldBeNull()
+    }
+  })

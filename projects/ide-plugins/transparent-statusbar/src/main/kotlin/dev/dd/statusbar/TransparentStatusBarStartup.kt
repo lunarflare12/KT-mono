@@ -8,7 +8,7 @@ import com.intellij.openapi.startup.ProjectActivity
  * для каждого открытого проекта запускает отложенное применение оверлея.
  */
 class TransparentStatusBarStartup : ProjectActivity {
-    override suspend fun execute(project: Project) {
-        TransparentStatusBar.projectStarted(project)
-    }
+  override suspend fun execute(project: Project) {
+    TransparentStatusBar.projectStarted(project)
+  }
 }

@@ -34,12 +34,11 @@ internal object JiraMapping {
     return Status.ToDo
   }
 
-  fun priority(name: String): Priority =
-    when (name.lowercase()) {
-      "highest", "high", "blocker", "critical" -> Priority.High
-      "low", "lowest", "minor", "trivial" -> Priority.Low
-      else -> Priority.Medium
-    }
+  fun priority(name: String): Priority = when (name.lowercase()) {
+    "highest", "high", "blocker", "critical" -> Priority.High
+    "low", "lowest", "minor", "trivial" -> Priority.Low
+    else -> Priority.Medium
+  }
 
   fun task(
     raw: JiraRawIssue,

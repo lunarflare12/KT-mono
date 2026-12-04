@@ -10,7 +10,6 @@ import io.kotest.matchers.shouldNotBe
 import java.awt.Container
 import java.awt.Dimension
 import java.nio.file.Files
-import java.nio.file.Path
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
@@ -22,7 +21,7 @@ import javax.swing.SwingUtilities
 class ProofRenderTest :
   StringSpec({
     "renders list and kanban proof images to the requested folder" {
-      val directory = Path.of(System.getProperty("user.home"), "Downloads/kapri/proof/kap17")
+      val directory = Files.createTempDirectory("tasks-sidebar-proof")
       ProofRenderer.render(directory)
       val list = directory.resolve("kap17-list.png")
       val kanban = directory.resolve("kap17-kanban.png")
@@ -33,7 +32,7 @@ class ProofRenderTest :
     }
 
     "renders an empty state when nothing is connected" {
-      val directory = Path.of(System.getProperty("user.home"), "Downloads/kapri/proof/kap17")
+      val directory = Files.createTempDirectory("tasks-sidebar-proof")
       ProofRenderer.renderEmpty(directory)
       val empty = directory.resolve("empty-state.png")
       Files.exists(empty) shouldBe true
@@ -41,7 +40,7 @@ class ProofRenderTest :
     }
 
     "renders the profile dialog for ClickUp and Jira" {
-      val directory = Path.of(System.getProperty("user.home"), "Downloads/kapri/proof/kap17")
+      val directory = Files.createTempDirectory("tasks-sidebar-proof")
       ProofRenderer.renderProfileDialog(directory)
       val clickUp = directory.resolve("profile-dialog-clickup.png")
       val jira = directory.resolve("profile-dialog-jira.png")
@@ -52,7 +51,7 @@ class ProofRenderTest :
     }
 
     "renders loading state and kanban proofs" {
-      val directory = Path.of(System.getProperty("user.home"), "Downloads/kapri/proof/kap17")
+      val directory = Files.createTempDirectory("tasks-sidebar-proof")
       ProofRenderer.renderLoading(directory)
       val loading = directory.resolve("loading-state.png")
       val kanban = directory.resolve("kanban-dnd.png")
@@ -76,7 +75,7 @@ class ProofRenderTest :
     }
 
     "renders adaptive list layout at 300, 500 and 900 px without overlap" {
-      val directory = Path.of(System.getProperty("user.home"), "Downloads/kapri/proof/kap17")
+      val directory = Files.createTempDirectory("tasks-sidebar-proof")
       ProofRenderer.renderWidths(directory)
       listOf(300, 500, 900).forEach { width ->
         val path = directory.resolve("layout-$width.png")
@@ -100,7 +99,7 @@ class ProofRenderTest :
     }
 
     "snapshot uses the laid-out component size, not a fixed canvas" {
-      val directory = Path.of(System.getProperty("user.home"), "Downloads/kapri/proof/kap17")
+      val directory = Files.createTempDirectory("tasks-sidebar-proof")
       Files.createDirectories(directory)
       val path = directory.resolve("snapshot-actual-size.png")
       SwingUtilities.invokeAndWait {
@@ -134,7 +133,7 @@ private fun assertAdaptiveLayout(
 ) {
   panel.width shouldBe width
   val names = labels(panel).filter { it.isVisible && it.width > 0 && it.height > 0 }
-  names.any { it.text.contains("Caprix ClickUp") } shouldBe true
+  names.any { (it.text ?: "").contains("Work ClickUp") } shouldBe true
   val tablePanel = findComponent(panel, TaskTablePanel::class.java) ?: error("TaskTablePanel missing")
   tablePanel.width shouldBeGreaterThan width / 3
   val table = findComponent(tablePanel, JTable::class.java) ?: error("JTable missing")

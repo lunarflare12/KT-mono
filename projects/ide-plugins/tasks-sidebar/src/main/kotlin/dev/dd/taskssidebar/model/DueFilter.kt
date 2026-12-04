@@ -11,12 +11,11 @@ enum class DueFilter {
   NoDate,
   ;
 
-  fun label(): String =
-    when (this) {
-      Any -> "Any"
-      Overdue -> "Overdue"
-      Today -> "Today"
-      ThisWeek -> "This week"
-      NoDate -> "No date"
-    }
+  fun label(): String = when (this) {
+    Any -> "Any"
+    Overdue -> "Overdue"
+    Today -> "Today"
+    ThisWeek -> "This week"
+    NoDate -> "No date"
+  }
 }

@@ -36,18 +36,16 @@ object SimpleYaml {
 
   fun asList(node: Node?): List<Node> = (node as? Node.ListNode)?.items ?: emptyList()
 
-  fun asString(node: Node?): String? =
-    when (node) {
-      is Node.Scalar -> node.value
-      else -> null
-    }
+  fun asString(node: Node?): String? = when (node) {
+    is Node.Scalar -> node.value
+    else -> null
+  }
 
-  fun asBoolean(node: Node?): Boolean? =
-    when (val raw = asString(node)?.lowercase()) {
-      "true", "yes", "on" -> true
-      "false", "no", "off" -> false
-      else -> null
-    }
+  fun asBoolean(node: Node?): Boolean? = when (val raw = asString(node)?.lowercase()) {
+    "true", "yes", "on" -> true
+    "false", "no", "off" -> false
+    else -> null
+  }
 
   private data class Line(
     val indent: Int,
@@ -347,10 +345,9 @@ object SimpleYaml {
     }
   }
 
-  private fun quoteIfNeeded(value: String): String =
-    if (value.isEmpty() || value.contains(':') || value.contains('#') || value.contains(' ')) {
-      "\"" + value.replace("\"", "\\\"") + "\""
-    } else {
-      value
-    }
+  private fun quoteIfNeeded(value: String): String = if (value.isEmpty() || value.contains(':') || value.contains('#') || value.contains(' ')) {
+    "\"" + value.replace("\"", "\\\"") + "\""
+  } else {
+    value
+  }
 }

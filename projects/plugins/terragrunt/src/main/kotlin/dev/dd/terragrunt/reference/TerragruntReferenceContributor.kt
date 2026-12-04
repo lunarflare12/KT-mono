@@ -17,29 +17,29 @@ import dev.dd.hcl.psi.HclTraversal
  * поэтому элементы получают ссылки через поставщиков, зарегистрированных здесь.
  */
 class TerragruntReferenceContributor : PsiReferenceContributor() {
-    override fun registerReferenceProviders(registrar: PsiReferenceRegistrar) {
-        register(registrar, HclTraversal::class.java, SymbolPathReference::forTraversal)
-        register(registrar, HclStringLiteral::class.java, FilePathReference::forLiteral)
-        register(registrar, HclFunctionCall::class.java, FunctionPathReference::forCall)
-        register(registrar, HclObjectKey::class.java, ModuleVariableReference::forKey)
-    }
+  override fun registerReferenceProviders(registrar: PsiReferenceRegistrar) {
+    register(registrar, HclTraversal::class.java, SymbolPathReference::forTraversal)
+    register(registrar, HclStringLiteral::class.java, FilePathReference::forLiteral)
+    register(registrar, HclFunctionCall::class.java, FunctionPathReference::forCall)
+    register(registrar, HclObjectKey::class.java, ModuleVariableReference::forKey)
+  }
 
-    private fun <T : PsiElement> register(
-        registrar: PsiReferenceRegistrar,
-        type: Class<T>,
-        references: (T) -> Array<PsiReference>,
-    ) {
-        registrar.registerReferenceProvider(PlatformPatterns.psiElement(type), TypedReferenceProvider(type, references))
-    }
+  private fun <T : PsiElement> register(
+    registrar: PsiReferenceRegistrar,
+    type: Class<T>,
+    references: (T) -> Array<PsiReference>,
+  ) {
+    registrar.registerReferenceProvider(PlatformPatterns.psiElement(type), TypedReferenceProvider(type, references))
+  }
 
-    /** Поставщик ссылок для элементов одного класса PSI. */
-    private class TypedReferenceProvider<T : PsiElement>(
-        private val type: Class<T>,
-        private val references: (T) -> Array<PsiReference>,
-    ) : PsiReferenceProvider() {
-        override fun getReferencesByElement(
-            element: PsiElement,
-            context: ProcessingContext,
-        ): Array<PsiReference> = if (type.isInstance(element)) references(type.cast(element)) else PsiReference.EMPTY_ARRAY
-    }
+  /** Поставщик ссылок для элементов одного класса PSI. */
+  private class TypedReferenceProvider<T : PsiElement>(
+    private val type: Class<T>,
+    private val references: (T) -> Array<PsiReference>,
+  ) : PsiReferenceProvider() {
+    override fun getReferencesByElement(
+      element: PsiElement,
+      context: ProcessingContext,
+    ): Array<PsiReference> = if (type.isInstance(element)) references(type.cast(element)) else PsiReference.EMPTY_ARRAY
+  }
 }

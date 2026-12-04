@@ -47,32 +47,31 @@ object TaskFilters {
     dueDate: LocalDate?,
     due: DueFilter,
     today: LocalDate,
-  ): Boolean =
-    when (due) {
-      DueFilter.Any -> {
-        true
-      }
+  ): Boolean = when (due) {
+    DueFilter.Any -> {
+      true
+    }
 
-      DueFilter.NoDate -> {
-        dueDate == null
-      }
+    DueFilter.NoDate -> {
+      dueDate == null
+    }
 
-      DueFilter.Overdue -> {
-        dueDate != null && dueDate.isBefore(today)
-      }
+    DueFilter.Overdue -> {
+      dueDate != null && dueDate.isBefore(today)
+    }
 
-      DueFilter.Today -> {
-        dueDate == today
-      }
+    DueFilter.Today -> {
+      dueDate == today
+    }
 
-      DueFilter.ThisWeek -> {
-        if (dueDate == null) {
-          false
-        } else {
-          val start = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-          val end = start.plusDays(6)
-          !dueDate.isBefore(start) && !dueDate.isAfter(end)
-        }
+    DueFilter.ThisWeek -> {
+      if (dueDate == null) {
+        false
+      } else {
+        val start = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        val end = start.plusDays(6)
+        !dueDate.isBefore(start) && !dueDate.isAfter(end)
       }
     }
+  }
 }

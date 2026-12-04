@@ -308,9 +308,9 @@ class ClickUpTaskProvider(
       ClickUpMapping.task(
         updated.copy(
           listId =
-            updated.listId.ifEmpty {
-              listId
-            },
+          updated.listId.ifEmpty {
+            listId
+          },
         ),
         profileId,
         commentsOf(taskId),
@@ -423,17 +423,15 @@ class ClickUpTaskProvider(
     }
   }
 
-  private fun commentsOf(taskId: String): List<Comment> =
-    synchronized(cacheLock) {
-      tasksByList.values.firstNotNullOfOrNull { cache ->
-        cache.tasks.firstOrNull { it.id == taskId }?.comments
-      } ?: emptyList()
-    }
+  private fun commentsOf(taskId: String): List<Comment> = synchronized(cacheLock) {
+    tasksByList.values.firstNotNullOfOrNull { cache ->
+      cache.tasks.firstOrNull { it.id == taskId }?.comments
+    } ?: emptyList()
+  }
 
-  private fun cachedListId(taskId: String): String? =
-    synchronized(cacheLock) {
-      tasksByList.entries.firstOrNull { (_, cache) -> cache.tasks.any { it.id == taskId } }?.key
-    }
+  private fun cachedListId(taskId: String): String? = synchronized(cacheLock) {
+    tasksByList.entries.firstOrNull { (_, cache) -> cache.tasks.any { it.id == taskId } }?.key
+  }
 
   private fun statusesForList(
     client: ClickUpClient,
@@ -579,12 +577,11 @@ class ClickUpTaskProvider(
     val folder: ClickUpFolder?,
     val list: ClickUpList,
   ) {
-    fun displayName(): String =
-      if (folder == null) {
-        list.name
-      } else {
-        "${folder.name} / ${list.name}"
-      }
+    fun displayName(): String = if (folder == null) {
+      list.name
+    } else {
+      "${folder.name} / ${list.name}"
+    }
   }
 
   private data class Discovery(

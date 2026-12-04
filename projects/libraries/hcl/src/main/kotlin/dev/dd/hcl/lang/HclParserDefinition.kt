@@ -17,28 +17,28 @@ import dev.dd.hcl.psi.HclPsiFactory
 
 /** Точка входа парсера для платформы. */
 public class HclParser : PsiParser {
-    override fun parse(
-        root: IElementType,
-        builder: PsiBuilder,
-    ): ASTNode {
-        HclGrammar(builder).parseFile(root)
-        return builder.treeBuilt
-    }
+  override fun parse(
+    root: IElementType,
+    builder: PsiBuilder,
+  ): ASTNode {
+    HclGrammar(builder).parseFile(root)
+    return builder.treeBuilt
+  }
 }
 
 /** Связывает лексер, парсер и PSI языка HCL. */
 public class HclParserDefinition : ParserDefinition {
-    override fun createLexer(project: Project?): Lexer = HclLexer()
+  override fun createLexer(project: Project?): Lexer = HclLexer()
 
-    override fun createParser(project: Project?): PsiParser = HclParser()
+  override fun createParser(project: Project?): PsiParser = HclParser()
 
-    override fun getFileNodeType(): IFileElementType = HclElementTypes.FILE
+  override fun getFileNodeType(): IFileElementType = HclElementTypes.FILE
 
-    override fun getCommentTokens(): TokenSet = HclTokenTypes.COMMENTS
+  override fun getCommentTokens(): TokenSet = HclTokenTypes.COMMENTS
 
-    override fun getStringLiteralElements(): TokenSet = HclTokenTypes.STRINGS
+  override fun getStringLiteralElements(): TokenSet = HclTokenTypes.STRINGS
 
-    override fun createElement(node: ASTNode): PsiElement = HclPsiFactory.create(node)
+  override fun createElement(node: ASTNode): PsiElement = HclPsiFactory.create(node)
 
-    override fun createFile(viewProvider: FileViewProvider): PsiFile = HclFile(viewProvider)
+  override fun createFile(viewProvider: FileViewProvider): PsiFile = HclFile(viewProvider)
 }

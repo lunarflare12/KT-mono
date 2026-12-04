@@ -21,42 +21,40 @@ class ClickUpStatusAndCacheTest :
     val clock = Clock.fixed(Instant.parse("2026-11-29T14:00:00Z"), ZoneOffset.ofHours(3))
     val zone = ZoneOffset.ofHours(3)
 
-    fun settings(workspace: String = "Dana Workspace") =
-      InMemorySettingsHolder(
-        TasksSidebarSettings(
-          profiles =
-            listOf(
-              TaskProfile(
-                id = "cu",
-                name = "My ClickUp",
-                tracker = TrackerKind.CLICKUP,
-                workspace = workspace,
-              ),
-            ),
-          activeProfileId = "cu",
+    fun settings(workspace: String = "Dana Workspace") = InMemorySettingsHolder(
+      TasksSidebarSettings(
+        profiles =
+        listOf(
+          TaskProfile(
+            id = "cu",
+            name = "My ClickUp",
+            tracker = TrackerKind.CLICKUP,
+            workspace = workspace,
+          ),
         ),
-      )
+        activeProfileId = "cu",
+      ),
+    )
 
-    fun discoveryEmptyStatuses(extra: Map<String, String> = emptyMap()): MutableMap<String, String> =
-      mutableMapOf(
-        "GET /user" to """{"user":{"id":"1","username":"Dana"}}""",
-        "GET /team" to
-          """{"teams":[{"id":"team-1","name":"Dana Workspace","members":[{"user":{"id":"1","username":"Dana"}}]},{"id":"team-2","name":"Other","members":[]}]}""",
-        "GET /team/team-1/space" to """{"spaces":[{"id":"space-1","name":"Caprix"}]}""",
-        "GET /space/space-1/folder" to """{"folders":[]}""",
-        "GET /space/space-1/list" to
-          """{"lists":[{"id":"list-2","name":"Inbox","override_statuses":false,"statuses":[],"space":{"id":"space-1"}}]}""",
-        "GET /list/list-2" to
-          """{"id":"list-2","name":"Inbox","override_statuses":false,"statuses":[],"space":{"id":"space-1"}}""",
-        "GET /space/space-1" to
-          """{"id":"space-1","name":"Caprix","statuses":[{"status":"to do","type":"open","id":"st-open"},{"status":"in progress","type":"custom","id":"st-prog"},{"status":"complete","type":"closed","id":"st-done"}]}""",
-        "GET /list/list-2/task" to
-          """{"last_page":true,"tasks":[{"id":"t2","name":"Open job","status":{"status":"to do","type":"open"},"assignees":[{"id":"1","username":"Dana"}],"tags":[{"name":"api"}],"list":{"id":"list-2"}}]}""",
-        "GET /task/t2" to
-          """{"id":"t2","name":"Open job","status":{"status":"to do","type":"open","id":"st-open"},"list":{"id":"list-2"}}""",
-        "PUT /task/t2" to
-          """{"id":"t2","name":"Open job","status":{"status":"in progress","type":"custom"},"list":{"id":"list-2"}}""",
-      ).also { it.putAll(extra) }
+    fun discoveryEmptyStatuses(extra: Map<String, String> = emptyMap()): MutableMap<String, String> = mutableMapOf(
+      "GET /user" to """{"user":{"id":"1","username":"Dana"}}""",
+      "GET /team" to
+        """{"teams":[{"id":"team-1","name":"Dana Workspace","members":[{"user":{"id":"1","username":"Dana"}}]},{"id":"team-2","name":"Other","members":[]}]}""",
+      "GET /team/team-1/space" to """{"spaces":[{"id":"space-1","name":"Caprix"}]}""",
+      "GET /space/space-1/folder" to """{"folders":[]}""",
+      "GET /space/space-1/list" to
+        """{"lists":[{"id":"list-2","name":"Inbox","override_statuses":false,"statuses":[],"space":{"id":"space-1"}}]}""",
+      "GET /list/list-2" to
+        """{"id":"list-2","name":"Inbox","override_statuses":false,"statuses":[],"space":{"id":"space-1"}}""",
+      "GET /space/space-1" to
+        """{"id":"space-1","name":"Caprix","statuses":[{"status":"to do","type":"open","id":"st-open"},{"status":"in progress","type":"custom","id":"st-prog"},{"status":"complete","type":"closed","id":"st-done"}]}""",
+      "GET /list/list-2/task" to
+        """{"last_page":true,"tasks":[{"id":"t2","name":"Open job","status":{"status":"to do","type":"open"},"assignees":[{"id":"1","username":"Dana"}],"tags":[{"name":"api"}],"list":{"id":"list-2"}}]}""",
+      "GET /task/t2" to
+        """{"id":"t2","name":"Open job","status":{"status":"to do","type":"open","id":"st-open"},"list":{"id":"list-2"}}""",
+      "PUT /task/t2" to
+        """{"id":"t2","name":"Open job","status":{"status":"in progress","type":"custom"},"list":{"id":"list-2"}}""",
+    ).also { it.putAll(extra) }
 
     "resolves inherited list statuses from the space and moves In Progress without throwing" {
       val transport = ScriptedTransport(discoveryEmptyStatuses())

@@ -13,16 +13,16 @@ import javax.swing.Timer
  * это живой Swing-сеанс, поэтому они остаются var.
  */
 internal class StatusBarSession(
-    val bar: JComponent,
-    val pill: StatusBarPill,
-    val parent: Container,
-    val oldLayout: BorderLayout,
-    val oldZ: Int,
-    var applied: Boolean = false,
-    var rightInset: Int = StatusBarLayoutMath.FALLBACK_RIGHT_INSET,
-    var slowTimer: Timer? = null,
-    val hooked: MutableList<JComponent> = mutableListOf(),
-    var redirected: Long = 0,
-    var passed: Long = 0,
-    var blitBlocked: Long = 0,
+  val bar: JComponent,
+  val pill: StatusBarPill,
+  val parent: Container,
+  val oldLayout: BorderLayout,
+  val oldZ: Int,
+  var applied: Boolean = false,
+  var rightInset: Int = StatusBarLayoutMath.FALLBACK_RIGHT_INSET,
+  var slowTimer: Timer? = null,
+  val hooked: MutableList<JComponent> = mutableListOf(),
+  var redirected: Long = 0,
+  var passed: Long = 0,
+  var blitBlocked: Long = 0,
 )

@@ -9,11 +9,10 @@ enum class TrackerKind {
   CLICKUP,
   ;
 
-  fun label(): String =
-    when (this) {
-      JIRA -> "Jira"
-      CLICKUP -> "ClickUp"
-    }
+  fun label(): String = when (this) {
+    JIRA -> "Jira"
+    CLICKUP -> "ClickUp"
+  }
 
   companion object {
     fun fromPersisted(raw: String?): TrackerKind {

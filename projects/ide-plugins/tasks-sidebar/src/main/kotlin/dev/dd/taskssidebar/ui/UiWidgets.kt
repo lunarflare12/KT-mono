@@ -62,8 +62,7 @@ internal open class PillLabel(
   }
 }
 
-internal fun statusPill(status: Status): PillLabel =
-  PillLabel(status.listLabel(), TasksSidebarColors.statusForeground(status), TasksSidebarColors.statusBackground(status))
+internal fun statusPill(status: Status): PillLabel = PillLabel(status.listLabel(), TasksSidebarColors.statusForeground(status), TasksSidebarColors.statusBackground(status))
 
 internal class TagChip(
   text: String,

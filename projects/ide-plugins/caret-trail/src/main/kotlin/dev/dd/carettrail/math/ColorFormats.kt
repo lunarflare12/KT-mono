@@ -20,10 +20,10 @@ fun Color.toHexRgb(): String = String.format(Locale.ROOT, "#%02x%02x%02x", red, 
  * «.00» оставляется (например 1.00).
  */
 fun Double.toConfigNumber(): String {
-    val text = String.format(Locale.ROOT, "%.2f", this)
-    return if (text.endsWith("0") && text.contains(".") && !text.endsWith(".00")) {
-        text.substring(0, text.length - 1)
-    } else {
-        text
-    }
+  val text = String.format(Locale.ROOT, "%.2f", this)
+  return if (text.endsWith("0") && text.contains(".") && !text.endsWith(".00")) {
+    text.substring(0, text.length - 1)
+  } else {
+    text
+  }
 }

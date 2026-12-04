@@ -64,13 +64,13 @@ object TemplateStore {
     val updated =
       template.copy(
         toolWindows =
-          template.toolWindows +
-            ToolWindowSpec(
-              id = TASKS_SIDEBAR_ID,
-              anchor = "right",
-              showStripeButton = true,
-              split = true,
-            ),
+        template.toolWindows +
+          ToolWindowSpec(
+            id = TASKS_SIDEBAR_ID,
+            anchor = "right",
+            showStripeButton = true,
+            split = true,
+          ),
       )
     writeAtomic(templateFile, SimpleYaml.emit(TemplateMapper.templateNode(updated)))
     log.info("ProjectDefaults: в шаблон ${template.name} добавлен $TASKS_SIDEBAR_ID справа внизу")

@@ -183,12 +183,11 @@ class TasksSidebarPanel(
     repaint()
   }
 
-  private fun breakpointFor(width: Int): Breakpoint =
-    when {
-      width < JBUI.scale(420) -> Breakpoint.Narrow
-      width < JBUI.scale(700) -> Breakpoint.Medium
-      else -> Breakpoint.Wide
-    }
+  private fun breakpointFor(width: Int): Breakpoint = when {
+    width < JBUI.scale(420) -> Breakpoint.Narrow
+    width < JBUI.scale(700) -> Breakpoint.Medium
+    else -> Breakpoint.Wide
+  }
 
   private fun applyAdaptiveLayout() {
     if (adapting) {
@@ -357,9 +356,9 @@ class TasksSidebarPanel(
     val updated =
       settings.copy(
         profiles =
-          settings.profiles.map { item ->
-            if (item.id == profile.id) item.copy(lists = lists) else item
-          },
+        settings.profiles.map { item ->
+          if (item.id == profile.id) item.copy(lists = lists) else item
+        },
       )
     val app = ApplicationManager.getApplication()
     if (app == null || app.isUnitTestMode) {

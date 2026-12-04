@@ -38,12 +38,11 @@ internal object ClickUpMapping {
     return Status.ToDo
   }
 
-  fun priority(priorityId: String): Priority =
-    when (priorityId.lowercase()) {
-      "1", "2", "urgent", "high" -> Priority.High
-      "4", "low" -> Priority.Low
-      else -> Priority.Medium
-    }
+  fun priority(priorityId: String): Priority = when (priorityId.lowercase()) {
+    "1", "2", "urgent", "high" -> Priority.High
+    "4", "low" -> Priority.Low
+    else -> Priority.Medium
+  }
 
   fun task(
     raw: ClickUpRawTask,
@@ -82,24 +81,22 @@ internal object ClickUpMapping {
     body: String,
   ): Comment = Comment(id = id, author = user(author), body = body)
 
-  fun displayStatusLabel(name: String): String =
-    name
-      .trim()
-      .split(Regex("\\s+"))
-      .filter { it.isNotEmpty() }
-      .joinToString(" ") { word ->
-        word.lowercase().replaceFirstChar { ch -> ch.titlecase() }
-      }.ifEmpty { name }
+  fun displayStatusLabel(name: String): String = name
+    .trim()
+    .split(Regex("\\s+"))
+    .filter { it.isNotEmpty() }
+    .joinToString(" ") { word ->
+      word.lowercase().replaceFirstChar { ch -> ch.titlecase() }
+    }.ifEmpty { name }
 
-  fun columns(statuses: List<ClickUpListStatus>): List<BoardColumn> =
-    statuses
-      .map { item ->
-        BoardColumn(
-          key = item.name,
-          label = displayStatusLabel(item.name),
-          mapped = status(item.name, item.type),
-        )
-      }.distinctBy { it.key.lowercase() }
+  fun columns(statuses: List<ClickUpListStatus>): List<BoardColumn> = statuses
+    .map { item ->
+      BoardColumn(
+        key = item.name,
+        label = displayStatusLabel(item.name),
+        mapped = status(item.name, item.type),
+      )
+    }.distinctBy { it.key.lowercase() }
 
   fun listStatusName(
     statuses: List<ClickUpListStatus>,
@@ -156,11 +153,10 @@ internal object ClickUpMapping {
   fun statusId(
     statuses: List<ClickUpListStatus>,
     name: String,
-  ): String =
-    statuses
-      .firstOrNull { it.name.equals(name, true) }
-      ?.id
-      .orEmpty()
+  ): String = statuses
+    .firstOrNull { it.name.equals(name, true) }
+    ?.id
+    .orEmpty()
 
   data class RemappedStatus(
     val status: ClickUpListStatus,

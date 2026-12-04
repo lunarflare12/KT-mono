@@ -64,15 +64,14 @@ object SettingsMapper {
     return migrated
   }
 
-  private fun toProfile(state: TasksSidebarSettingsStore.ProfileState): TaskProfile =
-    TaskProfile(
-      id = state.id,
-      name = state.name,
-      tracker = TrackerKind.fromPersisted(state.tracker),
-      workspace = state.workspace,
-      lists = state.lists.map { TaskList(it.id, it.name) },
-      tokenPath = state.tokenPath,
-      siteUrl = state.siteUrl,
-      email = state.email,
-    )
+  private fun toProfile(state: TasksSidebarSettingsStore.ProfileState): TaskProfile = TaskProfile(
+    id = state.id,
+    name = state.name,
+    tracker = TrackerKind.fromPersisted(state.tracker),
+    workspace = state.workspace,
+    lists = state.lists.map { TaskList(it.id, it.name) },
+    tokenPath = state.tokenPath,
+    siteUrl = state.siteUrl,
+    email = state.email,
+  )
 }

@@ -50,12 +50,11 @@ object ClickUpRateLimits {
   private fun header(
     headers: Map<String, String>,
     name: String,
-  ): String? =
-    headers.entries
-      .firstOrNull { it.key.equals(name, ignoreCase = true) }
-      ?.value
-      ?.trim()
-      ?.ifEmpty { null }
+  ): String? = headers.entries
+    .firstOrNull { it.key.equals(name, ignoreCase = true) }
+    ?.value
+    ?.trim()
+    ?.ifEmpty { null }
 
   private fun parseRetryAfter(value: String): Long? {
     value.toLongOrNull()?.let { seconds ->

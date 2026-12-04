@@ -42,21 +42,21 @@ class ProfileStoreTest :
       val original =
         TasksSidebarSettings(
           profiles =
-            listOf(
-              TaskProfile(
-                id = "a",
-                name = "Stub A",
-                tracker = TrackerKind.JIRA,
-                workspace = "Alpha",
-                lists = listOf(TaskList("one", "One")),
-              ),
-              TaskProfile(
-                id = "b",
-                name = "Stub B",
-                tracker = TrackerKind.CLICKUP,
-                workspace = "Beta",
-              ),
+          listOf(
+            TaskProfile(
+              id = "a",
+              name = "Stub A",
+              tracker = TrackerKind.JIRA,
+              workspace = "Alpha",
+              lists = listOf(TaskList("one", "One")),
             ),
+            TaskProfile(
+              id = "b",
+              name = "Stub B",
+              tracker = TrackerKind.CLICKUP,
+              workspace = "Beta",
+            ),
+          ),
           activeProfileId = "b",
         )
       val again = SettingsMapper.toSettings(SettingsMapper.toState(original))

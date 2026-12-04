@@ -45,11 +45,11 @@ class TemplateYamlTest :
     }
 
     "matches exclusion paths from config, not from hardcoded names" {
-      val veyrkor = "/Users/dd/Documents/veyrkor"
-      TemplateMapper.isExcluded(veyrkor, emptyList()) shouldBe false
-      TemplateMapper.isExcluded(veyrkor, listOf("/Users/dd/Documents/veyrkor")) shouldBe true
-      TemplateMapper.isExcluded("$veyrkor/sub", listOf(veyrkor)) shouldBe true
-      TemplateMapper.isExcluded("/Users/dd/Documents/other", listOf(veyrkor)) shouldBe false
+      val sample = "/projects/sample-app"
+      TemplateMapper.isExcluded(sample, emptyList()) shouldBe false
+      TemplateMapper.isExcluded(sample, listOf("/projects/sample-app")) shouldBe true
+      TemplateMapper.isExcluded("$sample/sub", listOf(sample)) shouldBe true
+      TemplateMapper.isExcluded("/projects/other", listOf(sample)) shouldBe false
     }
 
     "parses default settings with an empty exclusion list" {

@@ -45,28 +45,25 @@ object TasksSidebarColors {
       Status.Done to doneFg,
     )
 
-  fun statusBackground(status: Status): JBColor =
-    when (status) {
-      Status.ToDo -> toDoBg
-      Status.InProgress -> inProgressBg
-      Status.Review -> reviewBg
-      Status.Done -> doneBg
-    }
+  fun statusBackground(status: Status): JBColor = when (status) {
+    Status.ToDo -> toDoBg
+    Status.InProgress -> inProgressBg
+    Status.Review -> reviewBg
+    Status.Done -> doneBg
+  }
 
-  fun statusForeground(status: Status): JBColor =
-    when (status) {
-      Status.ToDo -> toDoFg
-      Status.InProgress -> inProgressFg
-      Status.Review -> reviewFg
-      Status.Done -> doneFg
-    }
+  fun statusForeground(status: Status): JBColor = when (status) {
+    Status.ToDo -> toDoFg
+    Status.InProgress -> inProgressFg
+    Status.Review -> reviewFg
+    Status.Done -> doneFg
+  }
 
-  fun priorityColor(priority: Priority): JBColor =
-    when (priority) {
-      Priority.High -> high
-      Priority.Medium -> medium
-      Priority.Low -> low
-    }
+  fun priorityColor(priority: Priority): JBColor = when (priority) {
+    Priority.High -> high
+    Priority.Medium -> medium
+    Priority.Low -> low
+  }
 
   fun tagBackground(index: Int): JBColor = if (index % 2 == 0) tagVioletBg else tagBlueBg
 

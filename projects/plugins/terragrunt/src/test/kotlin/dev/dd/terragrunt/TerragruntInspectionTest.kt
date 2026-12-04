@@ -4,15 +4,15 @@ import dev.dd.terragrunt.inspection.TerragruntUnresolvedReferenceInspection
 
 /** Инспекция неразрешённых ссылок и отсутствие ложных срабатываний. */
 class TerragruntInspectionTest : TerragruntTestCase() {
-    override fun setUp() {
-        super.setUp()
-        myFixture.enableInspections(TerragruntUnresolvedReferenceInspection::class.java)
-    }
+  override fun setUp() {
+    super.setUp()
+    myFixture.enableInspections(TerragruntUnresolvedReferenceInspection::class.java)
+  }
 
-    fun testUnresolvedReferences() {
-        myFixture.configureByText(
-            "terragrunt.hcl",
-            """
+  fun testUnresolvedReferences() {
+    myFixture.configureByText(
+      "terragrunt.hcl",
+      """
             locals {
               region = "eu"
               tags   = { team = "core" }
@@ -29,34 +29,34 @@ class TerragruntInspectionTest : TerragruntTestCase() {
               h = local.region.<warning descr="Cannot resolve 'length' in 'local.region'">length</warning>
               i = some_iterator.value
             }
-            """.trimIndent(),
-        )
-        myFixture.checkHighlighting(true, false, false)
-    }
+      """.trimIndent(),
+    )
+    myFixture.checkHighlighting(true, false, false)
+  }
 
-    fun testUnknownDependencyOutputsAreNotReported() {
-        addFile("live/net/terragrunt.hcl", "terraform {\n  source = \"git::https://example.com/net.git\"\n}")
-        myFixture.addFileToProject(
-            "live/app/terragrunt.hcl",
-            """
+  fun testUnknownDependencyOutputsAreNotReported() {
+    addFile("live/net/terragrunt.hcl", "terraform {\n  source = \"git::https://example.com/net.git\"\n}")
+    myFixture.addFileToProject(
+      "live/app/terragrunt.hcl",
+      """
             dependency "net" {
               config_path = "../net"
             }
             inputs = {
               id = dependency.net.outputs.anything
             }
-            """.trimIndent(),
-        )
-        myFixture.configureFromTempProjectFile("live/app/terragrunt.hcl")
-        myFixture.checkHighlighting(true, false, false)
-    }
+      """.trimIndent(),
+    )
+    myFixture.configureFromTempProjectFile("live/app/terragrunt.hcl")
+    myFixture.checkHighlighting(true, false, false)
+  }
 
-    fun testUnresolvedTerraformVariable() {
-        myFixture.addFileToProject("variables.tf", "variable \"region\" {}")
-        myFixture.configureByText(
-            "main.tf",
-            "locals {\n  a = var.region\n  b = var.<warning descr=\"Cannot resolve 'zone' in 'var'\">zone</warning>\n}",
-        )
-        myFixture.checkHighlighting(true, false, false)
-    }
+  fun testUnresolvedTerraformVariable() {
+    myFixture.addFileToProject("variables.tf", "variable \"region\" {}")
+    myFixture.configureByText(
+      "main.tf",
+      "locals {\n  a = var.region\n  b = var.<warning descr=\"Cannot resolve 'zone' in 'var'\">zone</warning>\n}",
+    )
+    myFixture.checkHighlighting(true, false, false)
+  }
 }
