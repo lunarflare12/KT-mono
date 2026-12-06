@@ -1,0 +1,63 @@
+<idea-plugin>
+    <id>dev.dd.terragrunt</id>
+    <name>Terragrunt Support [dd]</name>
+    <vendor email="ddovguchev@gmail.com" url="https://github.com/lunarflare12">Dmitriy Dovguchev</vendor>
+    <description><![CDATA[
+    <p><b>Beta:</b> this is a beta build.</p>
+    Terragrunt support for any JetBrains IDE (CLion, WebStorm and others):
+    <ul>
+      <li>HCL parser and highlighting for <code>*.hcl</code>, <code>*.tf</code> and <code>*.tfvars</code>;</li>
+      <li>completion of <code>local.*</code>, <code>include.*</code>, <code>dependency.*.outputs.*</code>,
+          <code>read_terragrunt_config()</code> results and <code>inputs</code> keys from the Terraform module,
+          with the file each variable comes from;</li>
+      <li>Go to Declaration for variables, inputs keys (to module <code>variable</code> blocks) and file paths
+          (<code>find_in_parent_folders</code>, <code>read_terragrunt_config</code>, <code>config_path</code>, <code>source</code>);</li>
+      <li>"Terragrunt" run configurations with a variable set (TF_VAR_* or -var), var files and environment;</li>
+      <li>inspection for unresolved references.</li>
+    </ul>
+    <p><b>Screenshots</b></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/01-syntax-highlighting.png" alt="Syntax highlighting"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/02-inputs-completion.png" alt="Inputs completion"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/02b-inputs-completion-closeup.png" alt="Inputs completion (close-up)"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/03-run-gutter-menu.png" alt="Run gutter menu"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/03b-run-gutter-menu-closeup.png" alt="Run gutter menu (close-up)"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/04-file-path-navigation.png" alt="File path navigation"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/04b-file-path-navigation-closeup.png" alt="File path navigation (close-up)"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/05-unresolved-reference-inspection.png" alt="Unresolved reference inspection"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/05b-unresolved-reference-inspection-closeup.png" alt="Unresolved reference inspection (close-up)"/></p>
+    <p><img src="https://raw.githubusercontent.com/lunarflare12/intellij-plugins-mono/master/projects/plugins/terragrunt/docs/screenshots/06-inspection-settings.png" alt="Inspection settings"/></p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <p>0.0.1-beta</p>
+    <ul>
+      <li>This is a beta build.</li>
+      <li>HCL lexer, parser and syntax highlighting;</li>
+      <li>completion and Go to Declaration for Terragrunt locals, includes, dependencies, inputs and file paths;</li>
+      <li>Terragrunt run configurations;</li>
+      <li>unresolved reference inspection.</li>
+    </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="Terragrunt HCL" language="TerragruntHCL" extensions="hcl;tf;tfvars"
+                  implementationClass="dev.dd.hcl.lang.HclFileType" fieldName="INSTANCE"/>
+        <lang.parserDefinition language="TerragruntHCL" implementationClass="dev.dd.hcl.lang.HclParserDefinition"/>
+        <lang.syntaxHighlighterFactory language="TerragruntHCL" implementationClass="dev.dd.hcl.lang.HclSyntaxHighlighterFactory"/>
+        <lang.braceMatcher language="TerragruntHCL" implementationClass="dev.dd.hcl.lang.HclBraceMatcher"/>
+        <lang.commenter language="TerragruntHCL" implementationClass="dev.dd.hcl.lang.HclCommenter"/>
+        <lang.findUsagesProvider language="TerragruntHCL" implementationClass="dev.dd.hcl.lang.HclFindUsagesProvider"/>
+        <psi.referenceContributor language="TerragruntHCL" implementation="dev.dd.terragrunt.reference.TerragruntReferenceContributor"/>
+        <annotator language="TerragruntHCL" implementationClass="dev.dd.terragrunt.highlighting.HclAnnotator"/>
+        <completion.contributor language="TerragruntHCL" implementationClass="dev.dd.terragrunt.completion.TerragruntCompletionContributor"/>
+        <localInspection language="TerragruntHCL" shortName="TerragruntUnresolvedReference"
+                         displayName="Unresolved Terragrunt reference" groupName="Terragrunt"
+                         enabledByDefault="true" level="WARNING"
+                         implementationClass="dev.dd.terragrunt.inspection.TerragruntUnresolvedReferenceInspection"/>
+        <configurationType implementation="dev.dd.terragrunt.run.TerragruntRunConfigurationType"/>
+        <runConfigurationProducer implementation="dev.dd.terragrunt.run.TerragruntRunConfigurationProducer"/>
+        <runLineMarkerContributor language="TerragruntHCL" implementationClass="dev.dd.terragrunt.run.TerragruntRunLineMarkerContributor"/>
+    </extensions>
+</idea-plugin>

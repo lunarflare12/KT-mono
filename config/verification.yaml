@@ -1,0 +1,10 @@
+# IDE, которой verifyPlugin проверяет каждый плагин.
+# product IU — IntelliJ IDEA, код продукта IU.
+# localIdePaths — необязательные абсолютные пути установленных IDE.
+# Пустые и отсутствующие пути пропускаются.
+product: IU
+platform: "2026.3"
+build: "263.8311.100"
+sinceBuild: "263"
+untilBuild: "263.*"
+localIdePaths: []
